@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giao việc KD - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="tasks.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="tasks">
+  <p id="taskAccessStatus" class="task-access-status" role="status">Đang mở Giao việc KD…</p>
+  <div class="app" id="taskApp" hidden>
+    <button class="sidebar-toggle" id="taskSidebarToggle" data-sidebar-toggle="true" type="button" aria-label="Ẩn thanh điều hướng" aria-pressed="false" title="Ẩn thanh điều hướng">&lt;</button>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="nav-item" href="index.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html"><span class="nav-icon">01</span> CDCC</a>
+        <a class="nav-item" href="products.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html"><span class="nav-icon">02</span> Sản phẩm</a>
+        <a class="nav-item" href="inventory.html" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</a>
+        <a class="nav-item" href="sales.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html"><span class="nav-icon">04</span> Bán hàng</a>
+        <a class="nav-item" href="tenders.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</a>
+        <a class="nav-item" href="business-summary.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html"><span class="nav-icon">06</span> Tổng hợp KD</a>
+        <a class="nav-item" href="archive.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html"><span class="nav-icon">07</span> Lưu trữ</a>
+        <a class="nav-item" href="xddm.html" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html"><span class="nav-icon">08</span> XDDM</a>
+        <a class="nav-item" href="notes.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html"><span class="nav-icon">09</span> Ghi chú</a>
+        <a class="nav-item" href="activity.html" data-nav-roles="admin" data-module="activity" data-page-url="activity.html"><span class="nav-icon">10</span> Hoạt động</a>
+        <a class="nav-item" href="receivables.html" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html"><span class="nav-icon">11</span> Công nợ</a>
+        <a class="nav-item active" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true" aria-current="page"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <a class="nav-item" href="settings.html" data-nav-roles="admin" data-module="settings" data-page-url="settings.html"><span class="nav-icon">14</span> Cài đặt hệ thống</a>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+    </aside>
+    <main class="main task-main">
+      <header class="page-header">
+        <div><div class="eyebrow">Hành động — Kết quả</div><h1>Giao việc KD</h1><p class="page-desc">Theo dõi công việc và kết quả cần đạt.</p></div>
+        <div class="task-header-actions">
+          <a class="btn" id="taskBackLink" href="tasks.html" hidden>← Danh sách công việc</a>
+          <a class="btn primary" id="taskCreateLink" href="tasks.html?create=1"><span aria-hidden="true">+</span> Tạo giao việc</a>
+        </div>
+      </header>
+      <section class="card section-card task-list-view" id="taskListView" aria-labelledby="taskListTitle" hidden>
+        <div class="section-head"><div><h2 class="section-title" id="taskListTitle" tabindex="-1">Danh sách công việc</h2><p class="section-subtitle" id="taskDraftCount"></p></div><button class="row-btn" id="taskReload" type="button">Tải lại</button></div>
+        <p id="taskListStatus" role="status" aria-live="polite"></p>
+        <div class="task-table-scroll" tabindex="0" role="region" aria-label="Bảng danh sách công việc">
+          <table class="task-table">
+            <thead><tr><th scope="col">Tên dữ liệu</th><th scope="col"><div class="task-pair-head"><span>Hành động</span><span>Người tạo hành động</span><span>Kết quả</span><span>Người tạo kết quả</span></div></th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="taskDraftList"></tbody>
+          </table>
+        </div>
+        <div class="form-actions"><button class="row-btn" id="taskLoadMore" type="button" hidden>Hiển thị thêm</button></div>
+      </section>
+      <section class="card section-card task-editor-view" id="taskEditorView" aria-labelledby="taskFormTitle" hidden>
+          <div class="section-head"><div><h2 class="section-title" id="taskFormTitle">Công việc mới</h2><p class="section-subtitle" id="taskContextHint">Chọn nhóm và nhập tên đối tượng cần xử lý.</p></div></div>
+          <div id="taskEditorReceipt" class="task-receipt-slot"></div>
+          <form id="taskForm" class="xddm-inline-edit-form">
+            <fieldset id="taskFields" disabled>
+              <div class="form-grid">
+                <label>Nhóm công việc<select id="taskContextLabel" name="contextLabel" required></select></label>
+                <label>Tên dữ liệu<input class="task-text-input" id="taskObjectName" name="objectName" maxlength="500" required placeholder="Tên khách hàng, sản phẩm…" /></label>
+              </div>
+              <p id="taskSourceAssignment" class="task-source-assignment" hidden></p>
+              <section id="taskParticipants" aria-label="Người tham gia" hidden>
+                <div class="task-participant-grid">
+                  <details data-task-participants="performers" open>
+                    <summary>Người thực hiện <span data-participant-count>0 đã chọn</span></summary>
+                    <div class="task-participant-picker">
+                      <p>Cập nhật kết quả và đánh dấu hoàn thành.</p>
+                      <input class="task-text-input" type="search" data-participant-search aria-label="Tìm người thực hiện" placeholder="Tìm tên hoặc tài khoản…" />
+                      <div class="task-participant-options" data-participant-options role="group" aria-label="Chọn người thực hiện"></div>
+                    </div>
+                  </details>
+                  <details data-task-participants="viewers" open>
+                    <summary>Người xem <span data-participant-count>0 đã chọn</span></summary>
+                    <div class="task-participant-picker">
+                      <p>Chỉ xem công việc và kết quả.</p>
+                      <input class="task-text-input" type="search" data-participant-search aria-label="Tìm người xem" placeholder="Tìm tên hoặc tài khoản…" />
+                      <div class="task-participant-options" data-participant-options role="group" aria-label="Chọn người xem"></div>
+                    </div>
+                  </details>
+                </div>
+              </section>
+              <div class="task-create-pairs">
+                <div id="taskCreatePairs"></div>
+                <p class="section-subtitle">Bấm + để thêm hành động. Kết quả có thể cập nhật sau.</p>
+              </div>
+              <div class="form-grid">
+                <label class="span-2">Kết quả cần đạt<textarea name="expectedResult" maxlength="5000" rows="3" placeholder="Kết quả cụ thể để xác nhận công việc hoàn tất"></textarea></label>
+                <input name="assigneeName" type="hidden" />
+                <label>Thời hạn<input name="dueDate" type="date" /></label>
+                <label>Ưu tiên<select name="priority"><option value="normal">Bình thường</option><option value="high">Cao</option></select></label>
+                <label class="span-2">Ghi chú thêm<textarea name="note" maxlength="5000" rows="2"></textarea></label>
+              </div>
+            </fieldset>
+            <p id="taskFormStatus" role="status" aria-live="polite"></p>
+            <div class="form-actions"><a class="btn" href="tasks.html">Hủy</a><button class="btn primary" id="taskSave" type="submit" disabled>Lưu công việc</button></div>
+          </form>
+      </section>
+      <section class="card section-card task-editor-view" id="taskResultView" aria-labelledby="taskResultTitle" hidden>
+        <div class="section-head"><div><h2 class="section-title" id="taskResultTitle">Cập nhật kết quả</h2><p class="section-subtitle" id="taskResultContext"></p></div></div>
+        <div id="taskResultReceipt" class="task-receipt-slot"></div>
+        <dl class="task-result-summary">
+          <div><dt>Kết quả cần đạt</dt><dd id="taskResultExpected"></dd></div>
+          <div id="taskResultParticipants" hidden><dt>Người tham gia</dt><dd id="taskResultParticipantNames"></dd></div>
+        </dl>
+        <form id="taskResultForm" class="xddm-inline-edit-form">
+          <fieldset id="taskResultFields" disabled>
+            <div id="taskPairEditor"></div>
+          </fieldset>
+          <p id="taskResultStatus" role="status" aria-live="polite"></p>
+          <div class="form-actions"><a class="btn" href="tasks.html">Hủy</a><button class="btn primary" id="taskResultSave" type="submit" disabled>Lưu kết quả</button></div>
+        </form>
+      </section>
+    </main>
+    <div class="auth-chip" id="taskAuthChip">
+      <div><strong id="taskUserName"></strong><span id="taskUserRole"></span></div>
+      <button class="row-btn" id="taskLogout" type="button">Đăng xuất</button>
+    </div>
+  </div>
+  <dialog id="taskConfirmDialog" class="task-confirm-dialog" aria-labelledby="taskConfirmTitle" aria-describedby="taskConfirmMessage">
+    <h2 id="taskConfirmTitle">Xác nhận thao tác</h2>
+    <p id="taskConfirmMessage"></p>
+    <div class="task-confirm-actions">
+      <button class="btn" id="taskConfirmCancel" type="button">Hủy</button>
+      <button class="btn primary" id="taskConfirmAccept" type="button">Xác nhận</button>
+    </div>
+  </dialog>
+  <script src="../api-config.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-return.js?v=demo1" defer></script>
+  <script src="task-handoff.js?v=demo1" defer></script>
+  <script src="task-action-pairs.js?v=demo1" defer></script>
+  <script src="tasks.js?v=demo1" defer></script>
+
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+</body>
+</html>

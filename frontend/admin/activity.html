@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoạt động - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="activity.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body class="activity-initial-loading" data-page="activity" data-view="activityView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView" aria-current="page"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Nhật ký hoạt động hệ thống
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm nhanh trong hệ thống..." />
+        </div>
+        <button class="select" type="button">Nhật ký bảo mật</button>
+        <div class="avatar">A</div>
+      </header>
+
+      <section class="content view active" id="activityView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">System Audit Trail</div>
+            <h1>Module Hoạt động</h1>
+            <p class="page-desc">Theo dõi các lần đăng nhập và mọi thay đổi dữ liệu được thực hiện trên máy này. Chỉ tài khoản Admin có quyền truy cập.</p>
+          </div>
+          <div class="status-strip"><span class="pulse"></span> Ghi nhận từ backend</div>
+        </div>
+
+        <div class="kpi-grid activity-kpi-grid">
+          <article class="kpi-card"><div class="kpi-label">Tổng hoạt động</div><div class="kpi-value" id="activityTotalKpi">0</div><div class="kpi-meta">Theo tab và bộ lọc hiện tại</div></article>
+          <article class="kpi-card"><div class="kpi-label">Hôm nay</div><div class="kpi-value" id="activityTodayKpi">0</div><div class="kpi-meta">Phát sinh từ 00:00</div></article>
+          <article class="kpi-card"><div class="kpi-label">Tài khoản</div><div class="kpi-value" id="activityActorsKpi">0</div><div class="kpi-meta">Tài khoản có hoạt động</div></article>
+          <article class="kpi-card activity-danger-card"><div class="kpi-label">Thao tác xóa</div><div class="kpi-value" id="activityDestructiveKpi">0</div><div class="kpi-meta">Cần chú ý khi đối soát</div></article>
+        </div>
+
+        <section class="card section-card filter-card activity-filter-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Bộ lọc nhật ký</h2>
+              <div class="section-subtitle" id="activityFilterSubtitle">Các bộ lọc bên dưới áp dụng trong tab Dashboard tổng.</div>
+            </div>
+            <button class="row-btn" id="activityClearBtn" type="button">Xóa lọc</button>
+          </div>
+          <div class="filter-grid activity-filter-grid">
+            <label class="activity-field activity-search-field">Tìm kiếm
+              <input id="activitySearchInput" type="search" placeholder="Sản phẩm, tài khoản, tác vụ..." />
+            </label>
+            <label class="activity-field">Tài khoản
+              <select id="activityActorFilter"><option value="">Tất cả tài khoản</option></select>
+            </label>
+            <label class="activity-field">Tác vụ
+              <select id="activityActionFilter">
+                <option value="">Tất cả tác vụ</option>
+                <option value="create">Thêm</option>
+                <option value="update">Sửa</option>
+                <option value="archive">Lưu trữ</option>
+                <option value="delete">Xóa</option>
+                <option value="view">Xem</option>
+                <option value="login">Đăng nhập</option>
+                <option value="error">Lỗi hệ thống</option>
+              </select>
+            </label>
+            <label class="activity-field">Năm
+              <select id="activityYearFilter"><option value="">Tất cả năm</option></select>
+            </label>
+            <label class="activity-field">Tháng
+              <select id="activityMonthFilter" disabled><option value="">Tất cả tháng</option></select>
+            </label>
+            <label class="activity-field">Ngày (tùy chọn)
+              <select id="activityDayFilter" disabled><option value="">Tất cả ngày</option></select>
+            </label>
+          </div>
+        </section>
+
+        <nav class="tabs activity-module-tabs" id="activityModuleTabs" aria-label="Chọn phạm vi nhật ký theo module" role="tablist">
+          <button class="tab activity-module-tab active" type="button" data-activity-module="" role="tab" aria-selected="true">Dashboard tổng</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="cdcc" role="tab" aria-selected="false">CDCC</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="products" role="tab" aria-selected="false">Sản phẩm</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="inventoryPurchase" role="tab" aria-selected="false">Tồn kho &amp; Mua hàng</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="sales" role="tab" aria-selected="false">Bán hàng</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="tenders" role="tab" aria-selected="false">Thầu &amp; Dự kiến thầu</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="archive" role="tab" aria-selected="false">Lưu trữ</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="xddm" role="tab" aria-selected="false">XDDM</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="notes" role="tab" aria-selected="false">Ghi chú</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="tasks" role="tab" aria-selected="false">Giao việc KD</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="receivables" role="tab" aria-selected="false">Công nợ</button>
+          <button class="tab activity-module-tab" type="button" data-activity-module="settings" role="tab" aria-selected="false">Cài đặt hệ thống</button>
+        </nav>
+
+        <section class="card section-card activity-table-card">
+          <div class="section-head activity-heading">
+            <div>
+              <h2 class="section-title" id="activityTableTitle">Lịch sử thay đổi</h2>
+              <div class="section-subtitle" id="activitySummary">Đang tải nhật ký...</div>
+            </div>
+            <button class="row-btn" type="button" id="activityRefreshBtn">Tải lại</button>
+          </div>
+          <div class="table-scroll activity-table-scroll">
+            <table class="activity-table">
+              <colgroup>
+                <col class="activity-col-time" />
+                <col class="activity-col-actor" />
+                <col class="activity-col-action" />
+                <col class="activity-col-module" />
+                <col class="activity-col-product" />
+                <col class="activity-col-device" />
+                <col class="activity-col-detail" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Tài khoản</th>
+                  <th>Tác vụ</th>
+                  <th>Module</th>
+                  <th>Sản phẩm</th>
+                  <th>Thiết bị / IP</th>
+                  <th>Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="activityTableBody"><tr><td colspan="7">Đang tải dữ liệu...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="activity-modal hidden" id="activityDetailModal" role="dialog" aria-modal="true" aria-labelledby="activityDetailTitle">
+    <div class="activity-modal-panel">
+      <div class="activity-modal-head">
+        <div>
+          <div class="eyebrow">Chi tiết thay đổi</div>
+          <h2 id="activityDetailTitle">Chi tiết hoạt động</h2>
+        </div>
+        <button class="btn" id="activityDetailCloseBtn" type="button">Đóng</button>
+      </div>
+      <div id="activityDetailMeta" class="activity-detail-meta"></div>
+      <section class="activity-friendly-section">
+        <div class="activity-friendly-heading">
+          <div>
+            <h3>Nội dung thay đổi</h3>
+            <p>Hiển thị theo thứ tự giá trị cũ → giá trị mới.</p>
+          </div>
+        </div>
+        <div id="activityFriendlyChanges" class="activity-friendly-changes"></div>
+      </section>
+      <details class="activity-technical-details">
+        <summary>Xem dữ liệu kỹ thuật</summary>
+        <div id="activityTechnicalMeta" class="activity-technical-meta"></div>
+        <div class="activity-detail-grid">
+          <section><h3>Trước thay đổi</h3><pre id="activityBeforeData">Không có dữ liệu</pre></section>
+          <section><h3>Sau thay đổi</h3><pre id="activityAfterData">Không có dữ liệu</pre></section>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="activity-shell.js?v=demo1" defer></script>
+  <script src="activity-detail-layer.js?v=demo1" defer></script>
+  <script src="activity.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+</body>
+</html>

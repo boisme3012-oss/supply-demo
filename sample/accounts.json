@@ -1,0 +1,65 @@
+[
+  {
+    "id": "demo-user-admin",
+    "username": "demo.admin",
+    "displayName": "Quản trị mẫu",
+    "role": "admin",
+    "active": true
+  },
+  {
+    "id": "demo-user-ops",
+    "username": "demo.ops",
+    "displayName": "Điều hành mẫu",
+    "role": "manager",
+    "active": true
+  },
+  {
+    "id": "demo-user-lead",
+    "username": "demo.lead",
+    "displayName": "Quản lý địa bàn mẫu",
+    "role": "manager_xddm",
+    "active": true
+  },
+  {
+    "id": "demo-user-area1",
+    "username": "demo.area1",
+    "displayName": "Phụ trách mẫu A",
+    "role": "admin_xddm",
+    "active": true
+  },
+  {
+    "id": "demo-user-area2",
+    "username": "demo.area2",
+    "displayName": "Phụ trách mẫu B",
+    "role": "admin_xddm",
+    "active": true
+  },
+  {
+    "id": "demo-user-sales",
+    "username": "demo.sales",
+    "displayName": "Kinh doanh mẫu",
+    "role": "admin_bhcdcc",
+    "active": true
+  },
+  {
+    "id": "demo-user-supply",
+    "username": "demo.supply",
+    "displayName": "Cung ứng mẫu",
+    "role": "admin_cdcc",
+    "active": true
+  },
+  {
+    "id": "demo-user-catalog",
+    "username": "demo.catalog",
+    "displayName": "Danh mục mẫu",
+    "role": "admin_ptsp",
+    "active": true
+  },
+  {
+    "id": "demo-user-read",
+    "username": "demo.read",
+    "displayName": "Người đọc mẫu",
+    "role": "viewer",
+    "active": true
+  }
+]

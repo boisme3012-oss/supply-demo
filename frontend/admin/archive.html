@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lưu trữ - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="archive" data-view="archiveView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView" aria-current="page"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Lưu trữ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm nhanh trong hệ thống..." />
+        </div>
+        <button class="select">Lưu trữ dữ liệu</button>
+        <div class="avatar">A</div>
+      </header>
+
+      <section class="content view active" id="archiveView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Data Archive</div>
+            <h1>Module Lưu trữ</h1>
+            <p class="page-desc">
+              Dữ liệu và ghi chú bị xóa được chuyển vào đây thay vì mất vĩnh viễn. Admin có thể khôi phục hoặc xóa vĩnh viễn; các tài khoản khác chỉ được xem. Riêng Giao việc KD, Admin và Manager có thể khôi phục hoặc xóa vĩnh viễn. Với Đánh giá triển khai, Admin và Manager có thể khôi phục hoặc xóa vĩnh viễn dữ liệu.
+            </p>
+          </div>
+          <div class="status-strip"><span class="pulse"></span> Lưu trữ an toàn</div>
+        </div>
+
+        <div class="kpi-grid archive-kpi-grid" id="archiveKpiGrid"></div>
+
+        <section class="card section-card archive-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Dữ liệu đã lưu trữ</h2>
+              <div class="section-subtitle">Mỗi tab giữ nguyên dữ liệu gốc và thông tin người lưu để có thể khôi phục đúng module.</div>
+            </div>
+            <label class="archive-search">Tìm kiếm
+              <input id="archiveSearchInput" type="search" placeholder="Sản phẩm, tiêu đề, nội dung, người lưu..." />
+            </label>
+          </div>
+
+          <div class="tabs archive-tabs">
+            <button class="tab active" type="button" data-archive-tab="sales">Bán hàng</button>
+            <button class="tab hidden" type="button" data-archive-tab="nppPickups">Đợt lấy hàng NPP</button>
+            <button class="tab" type="button" data-archive-tab="inventory">Tồn kho</button>
+            <button class="tab" type="button" data-archive-tab="purchasePlan">Mua hàng</button>
+            <button class="tab" type="button" data-archive-tab="products">Sản phẩm</button>
+            <button class="tab" type="button" data-archive-tab="tenders">Thầu & Dự kiến thầu</button>
+            <button class="tab" type="button" data-archive-tab="notes">Ghi chú</button>
+            <button class="tab hidden" type="button" data-archive-tab="receivables">Công nợ</button>
+            <button class="tab hidden" type="button" data-archive-tab="tasks">Giao việc KD</button>
+            <button class="tab hidden" type="button" data-archive-tab="crm">Đánh giá triển khai</button>
+          </div>
+
+          <div class="tabs archive-sales-tabs" id="archiveSalesTabs" role="tablist" aria-label="Nguồn dữ liệu Bán hàng đã lưu trữ">
+            <button class="tab active" type="button" role="tab" data-archive-sales-tab="executing" aria-selected="true">Quản lí địa bàn</button>
+            <button class="tab" type="button" role="tab" data-archive-sales-tab="npp" aria-selected="false">NPP</button>
+            <button class="tab" type="button" role="tab" data-archive-sales-tab="dealers" aria-selected="false">Đại lý</button>
+          </div>
+
+          <div class="tabs archive-tender-tabs hidden" id="archiveTenderTabs" role="tablist" aria-label="Nguồn dữ liệu Thầu đã lưu trữ">
+            <button class="tab active" type="button" role="tab" data-archive-tender-tab="tenders" aria-selected="true">Dự thầu</button>
+            <button class="tab" type="button" role="tab" data-archive-tender-tab="upcoming" aria-selected="false">Sắp dự thầu</button>
+            <button class="tab" type="button" role="tab" data-archive-tender-tab="planned" aria-selected="false">Dự kiến thầu</button>
+          </div>
+
+          <div id="archiveTableLayerRoot">
+            <div id="archiveCrmLayer" class="hidden">
+              <div class="section-head archive-table-head"><div id="archiveCrmSummary" class="business-summary"></div><label>Nhóm dữ liệu <select id="archiveCrmKind"><option value="all">Tất cả</option><option value="regions">Khu vực</option><option value="territories">Địa bàn</option><option value="qldb">QLĐB</option><option value="npp">NPP</option><option value="dealer">Đại lý</option></select></label><button class="row-btn" type="button" id="archiveCrmReload">Tải lại</button></div>
+              <p id="archiveCrmStatus" class="subtext" role="status"></p>
+              <div class="table-scroll archive-table-scroll"><table><thead><tr><th>STT</th><th>Nhóm</th><th>Tên / Địa bàn</th><th>Ngày lưu trữ</th><th>Người lưu</th><th>Thao tác</th></tr></thead><tbody id="archiveCrmBody"></tbody></table></div>
+            </div>
+            <div id="archiveNppPickupsLayer" class="hidden">
+              <div class="section-head archive-table-head"><div id="archiveNppPickupsSummary"></div><button type="button" class="row-btn" id="archiveNppPickupsReload">Tải lại</button></div>
+              <p id="archiveNppPickupsStatus" class="subtext" role="status"></p>
+              <div class="table-scroll archive-table-scroll"><table><thead><tr><th>NPP</th><th>Sản phẩm</th><th>Loại đợt</th><th>Ngày / khoảng thời gian</th><th class="number">Số lượng</th><th>Ngày lưu trữ</th><th>Người lưu</th><th>Thao tác</th></tr></thead><tbody id="archiveNppPickupsBody"></tbody></table></div>
+            </div>
+            <div id="archiveReceivablesLayer" class="hidden">
+              <div class="section-head archive-table-head">
+                <div class="business-summary" id="archiveReceivablesSummary">Đang tải hóa đơn lưu trữ...</div>
+                <button type="button" class="row-btn" id="archiveReceivablesReload">Tải lại</button>
+              </div>
+              <p id="archiveReceivablesStatus" class="subtext" role="status"></p>
+              <div class="table-scroll archive-table-scroll" data-archive-layer-tab="receivables" style="max-height:65vh;overflow:auto">
+                <table><colgroup><col style="width:50px"><col style="width:230px"><col style="width:130px"><col style="width:110px"><col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:150px"><col style="width:140px"><col style="width:300px"></colgroup><thead id="archiveReceivablesHead"></thead><tbody id="archiveReceivablesBody"></tbody></table>
+              </div>
+            </div>
+            <div id="archiveTasksLayer" class="hidden">
+              <div class="section-head archive-table-head">
+                <div class="business-summary" id="archiveTasksSummary">Đang tải công việc lưu trữ...</div>
+                <button type="button" class="row-btn" id="archiveTasksReload">Tải lại</button>
+              </div>
+              <p id="archiveTasksStatus" class="subtext" role="status"></p>
+              <div class="table-scroll archive-table-scroll" data-archive-layer-tab="tasks" style="max-height:65vh;overflow:auto">
+                <table><colgroup><col style="width:50px"><col style="width:230px"><col style="width:150px"><col style="width:340px"><col style="width:140px"><col style="width:120px"><col style="width:250px"></colgroup><thead id="archiveTasksHead"></thead><tbody id="archiveTasksBody"></tbody></table>
+              </div>
+            </div>
+            <div class="archive-sales-layer-host" id="archiveSalesLayerHost"></div>
+            <div class="archive-tender-layer-host hidden" id="archiveTenderLayerHost"></div>
+            <div class="hidden" id="archiveDefaultLayer">
+              <div class="section-head archive-table-head">
+                <div class="business-summary" id="archiveSummary">Đang tải dữ liệu...</div>
+              </div>
+              <div class="table-scroll archive-table-scroll archive-default-table-scroll">
+                <table>
+                  <thead id="archiveTableHead">
+                    <tr>
+                      <th>STT</th>
+                      <th>Nguồn</th>
+                      <th>Sản phẩm</th>
+                      <th>Địa bàn / Khách hàng</th>
+                      <th class="number">SL kế hoạch</th>
+                      <th class="number">Đã bán</th>
+                      <th>Ngày lưu trữ</th>
+                      <th>Người lưu</th>
+                      <th>Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody id="archiveTableBody">
+                    <tr><td colspan="9">Đang tải dữ liệu Lưu trữ...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <dialog id="archiveCrmConfirmDialog" aria-labelledby="archiveCrmConfirmTitle" style="width:min(600px,90vw);max-height:80vh;overflow:auto;border:1px solid #e2e8f0;border-radius:16px;padding:24px"><h2 id="archiveCrmConfirmTitle">Khôi phục dữ liệu</h2><p id="archiveCrmConfirmText"></p><p id="archiveCrmConfirmError" role="alert"></p><div style="display:flex;gap:12px;justify-content:flex-end"><button type="button" class="row-btn" id="archiveCrmCancel">Hủy</button><button type="button" class="row-btn" id="archiveCrmConfirm">Khôi phục</button></div></dialog>
+  <dialog id="archiveReceivablesDetail" style="width:min(900px,90vw);max-height:85vh;overflow:auto;border:1px solid #e2e8f0;border-radius:16px;padding:24px">
+    <div class="section-head"><h2>Chi tiết hóa đơn lưu trữ</h2><button type="button" class="row-btn" id="archiveReceivablesDetailClose">Đóng</button></div>
+    <div id="archiveReceivablesDetailContent"></div>
+  </dialog>
+  <dialog id="archiveTaskDetail" style="width:min(900px,90vw);max-height:85vh;overflow:auto;border:1px solid #e2e8f0;border-radius:16px;padding:24px">
+    <div class="section-head"><h2>Chi tiết công việc lưu trữ</h2><button type="button" class="row-btn" id="archiveTaskDetailClose">Đóng</button></div>
+    <div id="archiveTaskDetailContent"></div>
+  </dialog>
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-handoff.js?v=demo1" defer></script>
+  <script src="archive-tasks.js?v=demo1" defer></script>
+
+  <script src="archive-receivables.js?v=demo1" defer></script>
+  <script src="archive-crm.js?v=demo1" defer></script>
+</body>
+</html>

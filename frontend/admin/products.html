@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản phẩm - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="products" data-view="productsView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView" aria-current="page"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu mô phỏng<br />
+        Lưu cục bộ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, địa bàn, gói thầu..." />
+        </div>
+        <button class="select">Kỳ: chưa chọn</button>
+        <button class="btn primary">Xuất báo cáo</button>
+        <div class="avatar">A</div>
+      </header>
+
+<section class="content view active" id="productsView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Product Master</div>
+            <h1>Module Sản phẩm</h1>
+            <p class="page-desc">
+              Quản lý hồ sơ sản phẩm, thông tin pháp lý, GMP/Visa, hồ sơ theo dõi và đối thủ cạnh tranh.
+            </p>
+          </div>
+          <div class="module-actions">
+            <button class="btn primary" id="toggleProductFormBtn">Thêm sản phẩm</button>
+          </div>
+        </div>
+        <div class="import-result hidden" id="productDirectImportResult"></div>
+
+        <div class="tabs product-module-tabs">
+          <button class="tab active" data-product-tab="info">Thông tin sản phẩm</button>
+          <button class="tab" data-product-tab="tenderLegal">Thầu & pháp lý</button>
+          <button class="tab" data-product-tab="gmpVisa">GMP / Visa</button>
+          <button class="tab" data-product-tab="tracking">Hồ sơ theo dõi</button>
+          <button class="tab" data-product-tab="competitors">Đối thủ cạnh tranh</button>
+        </div>
+
+        <form class="card section-card product-form hidden" id="productForm">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="productFormTitle">Nhập hồ sơ sản phẩm</h2>
+              <div class="section-subtitle">Các trường chính từ DANH SACH SP và sheet chi tiết 7. TT CAC SP</div>
+            </div>
+          </div>
+
+          <div class="tabs form-tabs">
+            <button class="tab active" type="button" data-product-form-tab="info">Thông tin sản phẩm</button>
+            <button class="tab" type="button" data-product-form-tab="tenderLegal">Thầu & pháp lý</button>
+            <button class="tab" type="button" data-product-form-tab="gmpVisa">GMP / Visa</button>
+            <button class="tab" type="button" data-product-form-tab="tracking">Hồ sơ theo dõi</button>
+            <button class="tab" type="button" data-product-form-tab="competitors">Đối thủ cạnh tranh</button>
+          </div>
+
+          <div class="product-form-panel active" data-product-form-panel="info">
+            <div class="form-grid">
+              <label>Tên hoạt chất<input name="active_ingredient" /></label>
+              <label>Tên biệt dược<input name="brand_name" /></label>
+              <label>Nồng độ - Hàm lượng<input name="strength" /></label>
+              <label>Dạng bào chế TT40 tham dự thầu<input name="tender_dosage_form" /></label>
+              <label>Dạng bào chế theo giấy phép lưu hành sản phẩm<input name="license_dosage_form" /></label>
+              <label>Đường dùng<input name="route" /></label>
+              <label>Đơn vị tính<input name="unit" /></label>
+              <label>Quy cách đóng gói<input name="packaging" /></label>
+              <label>Hãng sản xuất<input name="manufacturer" /></label>
+              <label>NCC<input name="supplier" /></label>
+              <label>Nước sản xuất<input name="country" /></label>
+              <label>Hạn dùng / Tuổi thọ của thuốc / Tháng<input name="shelf_life_months" type="number" min="0" /></label>
+              <label class="span-2">Tình trạng Sản Phẩm / Độc quyền - Chưa chia địa bàn - Đã chia địa bàn<input name="product_status" /></label>
+            </div>
+          </div>
+
+          <div class="product-form-panel" data-product-form-panel="tenderLegal">
+            <div class="form-grid">
+              <label>STT TT20/2022<input name="tt20_number" /></label>
+              <label>Tuyến điều trị theo TT20/2022<input name="treatment_line_tt20" /></label>
+              <label>Phân nhóm theo TT40<input name="tt40_group" /></label>
+              <label>Tên hoạt chất TT40<input name="active_ingredient_tt40" /></label>
+              <label>Đơn giá VAT<input name="vat_price" type="number" min="0" /></label>
+              <label>Chỉ định điều trị<input name="indication" /></label>
+              <label>Công bố giá Có/Không
+                <select name="price_declared_status">
+                  <option value=""></option>
+                  <option>Có</option>
+                  <option>Không</option>
+                </select>
+              </label>
+              <label>Công bố giá<input name="declared_price" type="number" min="0" /></label>
+              <label>Giấy phép lưu hành sản phẩm<input name="visa_number" /></label>
+            </div>
+          </div>
+
+          <div class="product-form-panel" data-product-form-panel="gmpVisa">
+            <div class="form-grid">
+              <label class="span-2">Tên CSSX & địa chỉ SX trên giấy phép lưu hành sản phẩm<textarea name="license_manufacturer_address" rows="3"></textarea></label>
+              <label class="span-2">Tên CSSX & địa chỉ SX theo công bố GMP đang áp dụng<textarea name="gmp_manufacturer_address" rows="3"></textarea></label>
+              <label class="span-2">Phạm vi công bố EU-GMP hoặc PIC/s-GMP hoặc tương đương EU-GMP đã công bố ở Việt Nam<textarea name="eu_gmp_scope" rows="3"></textarea></label>
+              <label class="span-2">Phạm vi công bố WHO-GMP đã công bố ở Việt Nam<textarea name="who_gmp_scope" rows="3"></textarea></label>
+              <fieldset class="product-visa-history-editor">
+                <legend>Lịch sử visa</legend>
+                <p class="subtext" id="productVisaHistoryHint">Nhập từng khoảng tháng/năm, ví dụ: 7/2024 - 8/2025. Có thể thêm nhiều khoảng.</p>
+                <div id="productVisaHistoryRows" aria-describedby="productVisaHistoryHint"></div>
+                <button class="btn" type="button" id="addProductVisaHistoryBtn"><span aria-hidden="true">+</span> Thêm khoảng</button>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="product-form-panel" data-product-form-panel="tracking">
+            <div class="form-grid">
+              <label>Hạn VISA<input name="visa_expiry" placeholder="dd - mm - yyyy" /></label>
+              <label>Visa - Diễn giải sơ bộ<textarea name="visa_summary" rows="3"></textarea></label>
+              <label>Hạn EU-GMP hoặc tương đương EU-GMP hoặc PIC/s-GMP<input name="eu_gmp_expiry" placeholder="dd - mm - yyyy" /></label>
+              <label>EU-GMP/PIC/s-GMP - Diễn giải sơ bộ<textarea name="eu_gmp_summary" rows="3"></textarea></label>
+              <label>Hạn WHO-GMP<input name="who_gmp_expiry" placeholder="dd - mm - yyyy" /></label>
+              <label>WHO-GMP - Diễn giải sơ bộ<textarea name="who_gmp_summary" rows="3"></textarea></label>
+            </div>
+          </div>
+
+          <div class="product-form-panel" data-product-form-panel="competitors">
+            <div class="form-grid">
+              <label>Thuốc cạnh tranh / Thuốc không cạnh tranh<input name="competitor_type" /></label>
+              <label>Số lượng thuốc cạnh tranh<input name="competitor_quantity" type="number" min="0" /></label>
+              <label>Thuốc cạnh tranh trực tiếp<input name="competitor_visa_numbers" /></label>
+              <label>Thuốc nguy cơ cạnh tranh<input name="competitor_brand_name" /></label>
+              <label>Tình trạng phân công<input name="competitor_dosage_form" /></label>
+              <label class="span-2">Ghi chú<textarea name="competitor_note" rows="3"></textarea></label>
+            </div>
+          </div>
+          <div class="import-result hidden" id="productFormMessage"></div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="cancelProductFormBtn">Hủy</button>
+            <button class="btn primary" type="submit" id="productSubmitBtn">Lưu</button>
+          </div>
+        </form>
+
+        <div class="card section-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title" id="productSectionTitle">Danh mục sản phẩm</h2>
+              <div class="section-subtitle">Search theo tên biệt dược, hoạt chất, hàm lượng và thông tin pháp lý.</div>
+            </div>
+            <div class="row-actions inventory-table-actions">
+              <div class="business-summary" id="productSummary"></div>
+              <button class="row-btn" id="deleteSelectedProductRowsBtn" disabled>Xóa dòng đã chọn</button>
+              <div class="product-filter-stack">
+                <div class="filter-row product-main-filters">
+                  <input id="productSearchInput" type="search" placeholder="Tìm tên, biệt dược, hoạt chất..." />
+                  <input id="productManufacturerFilter" type="search" placeholder="Hãng SX" />
+                  <input id="productSupplierFilter" type="search" placeholder="NCC" />
+                  <input id="productCompetitorAssignmentFilter" type="search" placeholder="Tình trạng phân công" />
+                </div>
+                <div class="filter-row product-expiry-filters">
+                  <input id="productVisaExpiryFilter" type="search" placeholder="Hạn Visa" />
+                  <input id="productEuGmpExpiryFilter" type="search" placeholder="Hạn EU-GMP/PIC/s-GMP" />
+                  <input id="productWhoGmpExpiryFilter" type="search" placeholder="Hạn WHO-GMP" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead id="productTableHead"></thead>
+              <tbody id="productModuleTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-return.js?v=demo1" defer></script>
+  <script src="task-handoff.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+
+</body>
+</html>

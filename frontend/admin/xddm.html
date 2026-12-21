@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XDDM - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body class="xddm-initial-loading" data-page="xddm" data-view="xddmView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView" aria-current="page"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        XDDM chỉ xem<br />
+        Chưa liên kết dữ liệu vận hành
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, bệnh viện, người quản lí..." />
+        </div>
+        <button class="select">XDDM demo</button>
+        <div class="avatar">A</div>
+      </header>
+
+      <section class="content view active" id="xddmView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">XDDM Hospital Profile</div>
+            <h1>Module XDDM</h1>
+            <p class="page-desc" id="xddmPageSubtitle">
+              Theo dõi danh mục bệnh viện, gói thầu và người phụ trách trong bản mẫu.
+            </p>
+          </div>
+        </div>
+
+        <div class="import-result hidden" id="xddmMessage"></div>
+        <div class="import-result hidden" id="xddmImportResult"></div>
+
+        <div class="tabs xddm-root-tabs">
+          <button class="tab active" type="button" data-xddm-list-tab="dashboard">Dashboard tổng hợp</button>
+          <button class="tab" type="button" data-xddm-list-tab="baseProducts">Danh mục SP cơ sở</button>
+          <button class="tab" type="button" data-xddm-list-tab="hospitals">DS đấu thầu bệnh viện</button>
+          <button class="tab" type="button" data-xddm-list-tab="central">DS đấu thầu tập trung</button>
+        </div>
+
+        <section class="card section-card xddm-notification-inbox hidden" id="xddmNotificationInbox">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Thông báo XDDM</h2>
+              <div class="section-subtitle">Theo dõi hành động của Admin XDDM và xác nhận từ Manager XDDM.</div>
+            </div>
+            <div class="module-actions">
+              <div class="business-summary" id="xddmNotificationSummary"></div>
+              <button class="row-btn" id="xddmRefreshNotificationsBtn" type="button">Tải lại</button>
+              <button class="row-btn" id="xddmMarkAllNotificationsReadBtn" type="button">Xử lý tất cả</button>
+            </div>
+          </div>
+          <div class="import-result hidden" id="xddmNotificationMessage"></div>
+          <div class="xddm-notification-list" id="xddmNotificationList"></div>
+        </section>
+
+        <div class="card section-card xddm-hospital-card" id="xddmSummaryPanel">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title" id="xddmSummaryTitle">Tổng hợp bệnh viện</h2>
+              <div class="section-subtitle" id="xddmSummarySubtitle">Danh sách hồ sơ XDDM hiện có trong màn hình thử nghiệm.</div>
+            </div>
+            <div class="business-summary" id="xddmHospitalSummary"></div>
+          </div>
+          <div class="xddm-logic-warning-panel hidden" id="xddmLogicWarningPanel" aria-live="polite"></div>
+          <form class="filter-grid xddm-hospital-form" id="xddmHospitalForm">
+            <label><span id="xddmEntityNoteLabel">Tuyến / ghi chú ngắn</span><input id="xddmHospitalNoteInput" type="text" placeholder="Ví dụ: tuyến mẫu A..." /><datalist id="xddmMasterHospitalRegionOptions"></datalist></label>
+            <label><span id="xddmEntityNameLabel">Tên bệnh viện</span><input id="xddmHospitalNameInput" type="text" placeholder="Nhập tên bệnh viện..." list="xddmMasterHospitalOptions" required /><datalist id="xddmMasterHospitalOptions"></datalist></label>
+            <label><span id="xddmEntityCodeLabel">Mã / ký hiệu</span><input id="xddmHospitalCodeInput" type="text" placeholder="Tùy chọn" /></label>
+            <div class="form-actions-inline">
+              <button class="btn primary" id="xddmAddHospitalBtn" type="submit">Thêm bệnh viện</button>
+            </div>
+          </form>
+          <form class="filter-grid xddm-summary-filter-form hidden" id="xddmSummaryFilterForm">
+            <label id="xddmSummaryRegionField"><span id="xddmSummaryRegionLabel">Khu vực</span><input id="xddmSummaryRegionFilter" type="search" placeholder="Lọc khu vực..." list="xddmSummaryRegionOptions" autocomplete="off" /><datalist id="xddmSummaryRegionOptions"></datalist></label>
+            <label id="xddmSummaryHospitalField"><span id="xddmSummaryHospitalLabel">Bệnh viện</span><input id="xddmSummaryHospitalFilter" type="search" placeholder="Lọc bệnh viện..." list="xddmSummaryHospitalOptions" autocomplete="off" /><datalist id="xddmSummaryHospitalOptions"></datalist></label>
+            <label class="hidden" id="xddmSummaryStatusField">Tình trạng<input id="xddmSummaryStatusFilter" type="search" placeholder="Lọc tình trạng..." list="xddmSummaryStatusOptions" autocomplete="off" /><datalist id="xddmSummaryStatusOptions"></datalist></label>
+            <label class="hidden" id="xddmSummaryCloseStatusField">Trạng thái chốt<input id="xddmSummaryCloseStatusFilter" type="search" placeholder="Lọc trạng thái chốt..." list="xddmSummaryCloseStatusOptions" autocomplete="off" /><datalist id="xddmSummaryCloseStatusOptions"></datalist></label>
+            <label class="hidden" id="xddmSummaryActionStatusField">Trạng thái hành động<input id="xddmSummaryActionStatusFilter" type="search" placeholder="Tất cả hành động" list="xddmSummaryActionStatusOptions" autocomplete="off" /><datalist id="xddmSummaryActionStatusOptions"></datalist></label>
+            <div class="xddm-action-created-date-field hidden" id="xddmSummaryActionCreatedDateField" role="group" aria-labelledby="xddmSummaryActionCreatedDateLabel">
+              <span id="xddmSummaryActionCreatedDateLabel">Thời gian tạo hành động</span>
+              <div class="xddm-action-created-date-range" id="xddmSummaryActionCreatedDateRange"><input id="xddmSummaryActionCreatedDateFrom" type="date" aria-label="Từ ngày tạo hành động" /><span>đến</span><input id="xddmSummaryActionCreatedDateTo" type="date" aria-label="Đến ngày tạo hành động" /></div>
+            </div>
+            <label class="hidden" id="xddmSummaryHospitalTenderStatusField">Tình trạng đấu thầu bệnh viện<input id="xddmSummaryHospitalTenderStatusFilter" type="search" placeholder="Lọc tình trạng bệnh viện..." list="xddmSummaryHospitalTenderStatusOptions" autocomplete="off" /><datalist id="xddmSummaryHospitalTenderStatusOptions"></datalist></label>
+            <label class="hidden" id="xddmSummaryCentralTenderStatusField">Tình trạng đấu thầu tập trung<input id="xddmSummaryCentralTenderStatusFilter" type="search" placeholder="Lọc tình trạng tập trung..." list="xddmSummaryCentralTenderStatusOptions" autocomplete="off" /><datalist id="xddmSummaryCentralTenderStatusOptions"></datalist></label>
+            <div class="form-actions-inline">
+              <button class="row-btn" id="xddmResetSummaryFiltersBtn" type="button">Xóa lọc</button>
+            </div>
+          </form>
+          <div class="table-scroll xddm-hospital-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="select-cell" id="xddmHospitalSelectHead"></th>
+                  <th id="xddmEntityRegionHead">Khu vực</th>
+                  <th id="xddmEntityTableHead">Bệnh viện</th>
+                  <th class="hidden" id="xddmEntityOngoingTenderHead">Gói thầu đang thực hiện</th>
+                  <th class="hidden" id="xddmEntityCatalogHead">Gói thầu đang xây / dự kiến xây</th>
+                  <th class="hidden" id="xddmEntityStatusHead">Tình trạng</th>
+                  <th class="hidden" id="xddmEntityExpectedBuildDateHead">Thời gian xây</th>
+                  <th class="hidden" id="xddmEntityCloseStatusHead">Trạng thái chốt</th>
+                  <th class="hidden" id="xddmEntityStatusDescriptionHead">Mô tả</th>
+                  <th class="hidden" id="xddmEntityNoteHead">Ghi chú</th>
+                  <th class="hidden" id="xddmEntityActionHead">Hành động</th>
+                  <th class="hidden xddm-action-creator-head" id="xddmEntityActionCreatorHead">TK tạo hành động</th>
+                  <th class="hidden" id="xddmEntityActionResultHead">Kết quả</th>
+                  <th class="hidden xddm-action-creator-head" id="xddmEntityActionResultCreatorHead">TK tạo KQ</th>
+                  <th id="xddmHospitalTenderPackagesHead">Đấu thầu bệnh viện</th>
+                  <th id="xddmCentralTenderPackagesHead">Đấu thầu tập trung</th>
+                  <th class="xddm-dashboard-assignment-col" id="xddmHospitalAssignmentHead">Tài khoản phân quyền</th>
+                  <th class="xddm-dashboard-updated-col">Cập nhật</th>
+                  <th class="xddm-dashboard-detail-col">Chi tiết</th>
+                </tr>
+              </thead>
+              <tbody id="xddmHospitalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card section-card xddm-base-products-card hidden" id="xddmBaseProductsPanel">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Danh mục SP cơ sở</h2>
+              <div class="section-subtitle">Danh mục độc lập của XDDM. Cả SP chính và SP khác đều chỉ được tạo thủ công tại đây.</div>
+            </div>
+            <div class="module-actions">
+              <div class="business-summary" id="xddmBaseProductsSummary"></div>
+              <button class="row-btn" id="xddmShowBaseProductFormBtn" type="button">Thêm lẻ</button>
+              <button class="row-btn danger" id="xddmDeleteSelectedBaseProductsBtn" type="button" disabled>Xóa SP đã chọn</button>
+            </div>
+          </div>
+          <form class="filter-grid xddm-base-product-filter-form" id="xddmBaseProductFilterForm">
+            <label>Tìm sản phẩm<input id="xddmBaseProductSearchFilter" type="search" placeholder="Tên, hoạt chất, số đăng ký..." autocomplete="off" /></label>
+            <label>Loại sản phẩm
+              <select id="xddmBaseProductTypeFilter">
+                <option value="">Tất cả loại sản phẩm</option>
+                <option value="primary">SP chính</option>
+                <option value="partner">SP khác</option>
+              </select>
+            </label>
+            <label>Tên hoạt chất<input id="xddmBaseProductActiveIngredientFilter" type="search" placeholder="Lọc tên hoạt chất..." list="xddmBaseProductActiveIngredientOptions" autocomplete="off" /></label>
+            <label>Phân nhóm TT40<input id="xddmBaseProductTt40Filter" type="search" placeholder="Lọc phân nhóm..." list="xddmBaseProductTt40Options" autocomplete="off" /></label>
+            <div class="form-actions-inline">
+              <button class="row-btn" id="xddmResetBaseProductFiltersBtn" type="button">Xóa lọc</button>
+            </div>
+          </form>
+          <form class="filter-grid xddm-base-product-form hidden" id="xddmBaseProductForm">
+            <fieldset class="xddm-product-type-field">
+              <legend>Loại sản phẩm</legend>
+              <div class="xddm-product-type-segments">
+                <label>
+                  <input type="radio" name="xddm_product_type" value="primary" checked />
+                  <span>SP chính</span>
+                </label>
+                <label>
+                  <input type="radio" name="xddm_product_type" value="partner" />
+                  <span>SP khác</span>
+                </label>
+              </div>
+            </fieldset>
+            <label>Tên biệt dược<input name="brand_name" type="text" placeholder="Nhập tên biệt dược..." list="xddmProductCatalogOptions" autocomplete="off" data-xddm-product-catalog-input="true" required /></label>
+            <label>STT TT20/2022<input name="tt20" type="text" inputmode="numeric" placeholder="Nhập STT TT20/2022..." /></label>
+            <label>Phân nhóm TT40<input name="tt40_group" type="text" placeholder="Tùy chọn" /></label>
+            <label>Tên hoạt chất<input name="active_ingredient" type="text" placeholder="Nhập tên hoạt chất..." list="xddmActiveIngredientOptions" autocomplete="off" data-xddm-active-ingredient-input="true" /></label>
+            <label>Nồng độ - Hàm lượng<input name="strength" type="text" placeholder="Nhập nồng độ, hàm lượng..." list="xddmStrengthOptions" autocomplete="off" data-xddm-strength-input="true" /></label>
+            <label>Dạng bào chế<input name="tender_dosage_form" type="text" placeholder="Nhập dạng bào chế..." list="xddmDosageFormOptions" autocomplete="off" data-xddm-dosage-form-input="true" /></label>
+            <label>Đường dùng<input name="route" type="text" placeholder="Nhập đường dùng..." /></label>
+            <label>Đơn vị tính<input name="unit" type="text" placeholder="Nhập đơn vị tính..." /></label>
+            <label>Quy cách đóng gói<input name="packaging" type="text" placeholder="Nhập quy cách đóng gói..." /></label>
+            <label>Đơn giá (VAT)<input class="formatted-number-input" name="vat_price" type="text" inputmode="numeric" placeholder="Nhập đơn giá..." list="xddmPriceOptions" autocomplete="off" data-xddm-price-input="true" /></label>
+            <label>Giá công khai<input class="formatted-number-input" name="public_price" type="text" inputmode="numeric" placeholder="Nhập giá công khai..." /></label>
+            <label>Giấy phép lưu hành sản phẩm<input name="visa_number" type="text" placeholder="Nhập số giấy phép..." /></label>
+            <label>Hãng sản xuất<input name="manufacturer" type="text" placeholder="Nhập hãng sản xuất..." /></label>
+            <label>Nước sản xuất<input name="country" type="text" placeholder="Nhập nước sản xuất..." /></label>
+            <label>Giá trúng thầu<input class="formatted-number-input" name="winning_price" type="text" inputmode="numeric" placeholder="Nhập giá trúng thầu..." /></label>
+            <label class="xddm-base-product-wide-field">Thông tin trúng thầu<input name="winning_decision_info" type="text" placeholder="Nhập QĐTT, ngày quyết định, nơi trúng thầu..." /></label>
+            <div class="form-actions-inline">
+              <button class="row-btn" id="xddmCancelBaseProductBtn" type="button">Hủy</button>
+              <button class="btn primary" id="xddmSaveBaseProductBtn" type="submit">Lưu sản phẩm</button>
+            </div>
+          </form>
+          <div class="import-result hidden" id="xddmBaseProductResult"></div>
+          <div class="table-scroll xddm-base-products-scroll">
+            <table class="xddm-build-table xddm-base-products-table">
+              <thead id="xddmBaseProductsTableHead"></thead>
+              <tbody id="xddmBaseProductsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="xddm-base-products-load-more hidden" id="xddmBaseProductsLoadMore">
+            <span id="xddmBaseProductsLoadMoreStatus"></span>
+            <button class="row-btn" id="xddmLoadMoreBaseProductsBtn" type="button">Tải thêm</button>
+          </div>
+        </div>
+
+        <div class="xddm-catalog-panel hidden" id="xddmCatalogPanel">
+          <div class="card section-card xddm-catalog-card">
+            <div class="section-head product-toolbar">
+              <div>
+                <h2 class="section-title" id="xddmCatalogTitle">Danh mục bệnh viện</h2>
+                <div class="section-subtitle" id="xddmCatalogSubtitle">Chọn một danh mục để xem chi tiết XDDM.</div>
+              </div>
+              <div class="module-actions">
+                <button class="row-btn" id="xddmBackToHospitalsBtn" type="button">Quay lại bệnh viện</button>
+                <div class="business-summary" id="xddmCatalogSummary"></div>
+              </div>
+            </div>
+            <form class="filter-grid xddm-catalog-form" id="xddmCatalogForm">
+              <label>Tên gói thầu<input id="xddmCatalogNameInput" type="text" placeholder="Ví dụ: Gói thầu 2026..." required /></label>
+              <fieldset class="business-date-schedule xddm-build-date-schedule" id="xddmCatalogExpectedBuildDateField" data-xddm-build-date-schedule>
+                <div class="business-date-schedule-head">
+                  <legend>Thời gian xây</legend>
+                  <div class="business-date-phase-switch" role="radiogroup" aria-label="Loại thời gian xây">
+                    <label>
+                      <input type="radio" name="xddm_catalog_build_date_phase" value="expected" data-xddm-build-date-phase checked />
+                      <span>Dự kiến</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="xddm_catalog_build_date_phase" value="official" data-xddm-build-date-phase />
+                      <span>Chính thức</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="business-date-phase-panel" data-xddm-build-date-phase-panel="expected">
+                  <input id="xddmCatalogExpectedBuildDateInput" name="expected_build_date" type="date" aria-label="Ngày dự kiến" />
+                </div>
+                <div class="business-date-phase-panel" data-xddm-build-date-phase-panel="official" hidden>
+                  <input id="xddmCatalogOfficialBuildDateInput" name="official_build_date" type="date" aria-label="Ngày chính thức" />
+                </div>
+              </fieldset>
+              <div class="form-actions-inline">
+                <button class="btn primary" id="xddmAddCatalogBtn" type="submit">Thêm gói thầu</button>
+              </div>
+            </form>
+            <div class="table-scroll xddm-catalog-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="select-cell" id="xddmCatalogSelectHead"></th>
+                    <th>Danh mục</th>
+                    <th>DMSP xây dựng</th>
+                    <th>Đánh giá</th>
+                    <th class="hidden" id="xddmCatalogStatusHead">Tình trạng</th>
+                    <th class="hidden" id="xddmCatalogExpectedBuildDateHead">Thời gian xây</th>
+                    <th class="hidden" id="xddmCatalogStatusDescriptionHead">Mô tả</th>
+                    <th class="hidden" id="xddmCatalogNoteHead">Ghi chú</th>
+                    <th class="hidden" id="xddmCatalogActionHead">Hành động</th>
+                    <th class="hidden xddm-action-creator-head" id="xddmCatalogActionCreatorHead">TK tạo hành động</th>
+                    <th class="hidden" id="xddmCatalogActionResultHead">Kết quả</th>
+                    <th class="hidden xddm-action-creator-head" id="xddmCatalogActionResultCreatorHead">TK tạo KQ</th>
+                    <th class="xddm-catalog-updated-col">Cập nhật</th>
+                    <th class="xddm-catalog-detail-col">Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody id="xddmCatalogTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="xddm-detail-panel hidden" id="xddmDetailPanel">
+          <div class="card section-card xddm-detail-head-card">
+            <div class="section-head product-toolbar">
+              <div>
+                <h2 class="section-title" id="xddmDetailTitle">Chi tiết bệnh viện</h2>
+                <div class="section-subtitle" id="xddmDetailSubtitle">Dữ liệu XDDM ở chế độ chỉ xem.</div>
+              </div>
+              <div class="xddm-detail-tender-status hidden" id="xddmDetailTenderStatus">
+                <span id="xddmDetailTenderStatusLabel">Tình trạng</span>
+                <strong id="xddmDetailTenderStatusValue">Chưa cập nhật</strong>
+              </div>
+              <div class="module-actions">
+                <button class="row-btn" id="xddmBackToSummaryBtn" type="button">Quay lại danh mục</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid xddm-kpi-grid" id="xddmKpiGrid"></div>
+
+          <div class="card section-card filter-card">
+            <div class="section-head product-toolbar">
+              <div>
+                <h2 class="section-title">Bộ lọc XDDM</h2>
+                <div class="section-subtitle" id="xddmDetailFilterSubtitle">Lọc theo sản phẩm, người quản lí và tình trạng trong danh mục đang xem.</div>
+              </div>
+              <button class="row-btn" id="xddmResetFiltersBtn" type="button">Xóa lọc</button>
+            </div>
+            <div class="filter-grid">
+              <label>Sản phẩm<input id="xddmProductFilter" type="search" placeholder="Tìm tên sản phẩm..." list="xddmProductFilterOptions" autocomplete="off" /><datalist id="xddmProductFilterOptions"></datalist></label>
+              <label><span id="xddmPartnerFilterLabel">Người quản lí</span><input id="xddmPartnerFilter" type="search" placeholder="Tìm/chọn người quản lí..." list="xddmPartnerFilterOptions" autocomplete="off" /><datalist id="xddmPartnerFilterOptions"></datalist></label>
+              <label>Tình trạng<input id="xddmStatusFilter" type="search" placeholder="Tìm tình trạng..." list="xddmStatusFilterOptions" autocomplete="off" /><datalist id="xddmStatusFilterOptions"></datalist></label>
+            </div>
+          </div>
+
+          <div class="tabs xddm-tabs">
+            <button class="tab active" data-xddm-tab="build">DMSP XÂY DỰNG</button>
+            <button class="tab" data-xddm-tab="capability">SP KHÔNG ĐƯỢC TRIỂN KHAI</button>
+          </div>
+
+          <div class="card section-card">
+            <div class="section-head product-toolbar">
+              <div>
+                <h2 class="section-title">Bảng XDDM</h2>
+                <div class="section-subtitle">Dữ liệu read-only từ hồ sơ XDDM. Không tự đẩy sang module khác.</div>
+              </div>
+              <div class="business-summary" id="xddmSummary"></div>
+            </div>
+            <div class="table-scroll xddm-table-scroll">
+              <table>
+                <thead id="xddmTableHead"></thead>
+                <tbody id="xddmTableBody"></tbody>
+                <tfoot id="xddmTableFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="../shared/xddm-products-query.js?v=demo1" defer></script>
+  <script src="../shared/xddm-product-rules.js?v=demo1" defer></script>
+  <script src="xddm-detail-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+</body>
+</html>

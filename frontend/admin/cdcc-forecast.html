@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự đoán deal CDCC - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="cdcc-forecast" data-view="cdccDealForecastView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView" aria-current="page"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu mô phỏng<br />
+        Lưu cục bộ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, địa bàn, gói thầu..." />
+        </div>
+        <button class="select">Kỳ: chưa chọn</button>
+        <button class="btn primary">Xuất báo cáo</button>
+        <div class="avatar">A</div>
+      </header>
+
+      <section class="content view active" id="cdccDealForecastView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Dự đoán CDCC theo deal</div>
+            <h1 id="cdccDealForecastTitle">Dự đoán theo deal</h1>
+            <p class="page-desc" id="cdccDealForecastDesc">Nhập dự đoán nhu cầu từng tháng cho deal đã chọn.</p>
+          </div>
+          <div class="module-actions">
+            <a class="btn" id="cdccDealForecastBackLink" href="cdcc-detail.html">Quay lại bảng CDCC</a>
+          </div>
+        </div>
+
+        <div class="cdcc-detail-kpi-grid" id="cdccDealForecastCards"></div>
+
+        <div class="card section-card filter-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Kỳ dự đoán</h2>
+              <div class="section-subtitle">Nhập số lượng theo từng tháng, hệ thống tự lưu sau mỗi lần chỉnh.</div>
+              <div class="business-summary cdcc-period-stat" id="cdccDealForecastPeriodStats"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cdcc-forecast-panels">
+          <div class="card section-card cdcc-forecast-panel forecast">
+            <div class="section-head">
+              <div>
+                <h2 class="section-title">Dự đoán theo tháng</h2>
+                <div class="section-subtitle">Nhập số lượng dự kiến cho từng tháng của deal này.</div>
+              </div>
+              <div class="cdcc-panel-actions">
+                <div id="cdccForecastYearControls"></div>
+                <div class="business-summary" id="cdccDealForecastSummary"></div>
+              </div>
+            </div>
+            <div class="table-scroll cdcc-deal-forecast-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Dự đoán</th>
+                  </tr>
+                </thead>
+                <tbody id="cdccDealForecastBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section-card cdcc-supply-plan-card" id="cdccDealSupplyPlanCard">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Dự trù cung ứng</h2>
+              <div class="section-subtitle">Tính theo tồn kho hiện tại, hàng đang về và số dự đoán đang nhập cho deal này.</div>
+            </div>
+            <div class="business-summary" id="cdccDealSupplyPlanSummary"></div>
+          </div>
+          <div class="cdcc-supply-plan-kpis" id="cdccDealSupplyPlanKpis"></div>
+          <div class="table-scroll cdcc-supply-plan-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tháng</th>
+                  <th>Tồn đầu kỳ</th>
+                  <th>Dự đoán deal</th>
+                  <th>Hàng về</th>
+                  <th>Tồn cuối kỳ</th>
+                  <th>Dự trù</th>
+                </tr>
+              </thead>
+              <tbody id="cdccDealSupplyPlanBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "supply-demo-local",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Bản thử nghiệm cục bộ với dữ liệu mô phỏng",
+  "scripts": {
+    "start": "node start.js",
+    "test": "node --test test/demo.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

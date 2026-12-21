@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiểm soát tài khoản — Đơn vị mẫu</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="accounts.css" />
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="accounts">
+  <div class="app">
+    <button class="sidebar-toggle" id="accountSidebarToggle" type="button" aria-label="Ẩn thanh điều hướng" aria-pressed="false">‹</button>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">SD</div><div><div class="brand-title">Supply Demo</div><div class="brand-subtitle">Dữ liệu giả lập</div></div></div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="nav-item" href="index.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html"><span class="nav-icon">01</span> CDCC</a>
+        <a class="nav-item" href="products.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html"><span class="nav-icon">02</span> Sản phẩm</a>
+        <a class="nav-item" href="inventory.html" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</a>
+        <a class="nav-item" href="sales.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html"><span class="nav-icon">04</span> Bán hàng</a>
+        <a class="nav-item" href="tenders.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</a>
+        <a class="nav-item" href="business-summary.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html"><span class="nav-icon">06</span> Tổng hợp KD</a>
+        <a class="nav-item" href="archive.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html"><span class="nav-icon">07</span> Lưu trữ</a>
+        <a class="nav-item" href="xddm.html" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html"><span class="nav-icon">08</span> XDDM</a>
+        <a class="nav-item" href="notes.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html"><span class="nav-icon">09</span> Ghi chú</a>
+        <a class="nav-item" href="activity.html" data-nav-roles="admin" data-module="activity" data-page-url="activity.html"><span class="nav-icon">10</span> Hoạt động</a>
+        <a class="nav-item" href="receivables.html" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html"><span class="nav-icon">11</span> Công nợ</a>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <a class="nav-item" href="settings.html" data-nav-roles="admin" data-module="settings" data-page-url="settings.html"><span class="nav-icon">14</span> Cài đặt hệ thống</a>
+        <a class="nav-item active" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html" aria-current="page"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+      <div class="sidebar-footer"><strong id="accountActor">Admin</strong><button id="accountLogout" class="btn" type="button">Đăng xuất</button></div>
+    </aside>
+    <main class="main accounts-main">
+      <header class="accounts-heading"><div><h1>Kiểm soát tài khoản</h1><p>Tạo tài khoản và quản lý quyền truy cập hệ thống.</p></div><div class="accounts-actions"><button id="accountReload" class="btn" type="button">Tải lại</button><button id="accountCreate" class="btn primary" type="button" disabled>+ Tạo tài khoản</button></div></header>
+      <p id="accountStatus" role="status" aria-live="polite">Đang tải tài khoản…</p>
+      <a id="accountLogin" class="btn" href="login.html?next=%2Fadmin%2Faccounts.html" hidden>Đăng nhập</a>
+      <section id="accountContent" class="accounts-card" hidden>
+        <div class="accounts-filters"><label>Tìm tài khoản<input id="accountSearch" type="search" placeholder="Tên đăng nhập hoặc tên hiển thị" /></label><label>Trạng thái<select id="accountFilter"><option value="">Tất cả</option><option value="active">Đang hoạt động</option><option value="disabled">Đã vô hiệu hóa</option></select></label><span id="accountCount"></span></div>
+        <div class="accounts-table-wrap"><table class="accounts-table"><thead><tr><th>Tài khoản</th><th>Tên hiển thị</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="accountRows"></tbody></table></div>
+        <p class="accounts-hint">Vô hiệu hóa sẽ chặn đăng nhập và ngắt hiệu lực các phiên cũ. Kích hoạt lại giữ nguyên phân công hiện có. Xóa tài khoản vẫn giữ dữ liệu nghiệp vụ và lịch sử.</p>
+      </section>
+    </main>
+  </div>
+  <dialog id="accountCreateDialog" class="accounts-dialog" aria-labelledby="accountCreateTitle">
+    <form id="accountCreateForm">
+      <h2 id="accountCreateTitle">Tạo tài khoản</h2>
+      <label>Tên hiển thị<input name="displayName" required maxlength="120" autocomplete="off" /></label>
+      <label>Tên đăng nhập<input name="username" required minlength="3" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{2,63}" autocomplete="off" autocapitalize="none" spellcheck="false" /></label>
+      <p class="accounts-hint">3–64 ký tự: chữ không dấu, số, dấu chấm, gạch dưới hoặc gạch ngang.</p>
+      <label>Mật khẩu<input name="password" type="password" required minlength="8" maxlength="1024" autocomplete="new-password" /></label>
+      <label class="accounts-check"><input id="accountShowPassword" type="checkbox" /> Hiện mật khẩu</label>
+      <label>Vai trò<select id="accountRole" name="role" required></select></label>
+      <p class="accounts-hint">Quyền truy cập theo vai trò hiện hành. Với tài khoản có giới hạn phạm vi, hãy giao dữ liệu trong module tương ứng sau khi tạo.</p>
+      <p id="accountCreateError" class="accounts-error" role="alert"></p>
+      <div class="accounts-actions"><button class="btn" type="button" data-close="accountCreateDialog">Hủy</button><button class="btn primary" type="submit">Tạo tài khoản</button></div>
+    </form>
+  </dialog>
+  <dialog id="accountPasswordDialog" class="accounts-dialog" aria-labelledby="accountPasswordTitle">
+    <form id="accountPasswordForm">
+      <h2 id="accountPasswordTitle">Đổi mật khẩu</h2>
+      <p id="accountPasswordHint" class="accounts-hint"></p>
+      <label>Mật khẩu mới<input name="password" type="password" required minlength="8" maxlength="1024" autocomplete="new-password" /></label>
+      <label>Nhập lại mật khẩu mới<input name="passwordConfirm" type="password" required minlength="8" maxlength="1024" autocomplete="new-password" /></label>
+      <label class="accounts-check"><input id="accountPasswordVisible" type="checkbox" /> Hiện mật khẩu</label>
+      <p class="accounts-hint">Mật khẩu tối thiểu 8 ký tự. Các phiên đăng nhập cũ của tài khoản sẽ mất hiệu lực sau khi đổi.</p>
+      <p id="accountPasswordError" class="accounts-error" role="alert"></p>
+      <div class="accounts-actions"><button class="btn" type="button" data-close="accountPasswordDialog">Hủy</button><button class="btn primary" type="submit">Lưu mật khẩu</button></div>
+    </form>
+  </dialog>
+  <dialog id="accountConfirmDialog" class="accounts-dialog" aria-labelledby="accountConfirmTitle">
+    <form id="accountConfirmForm">
+      <h2 id="accountConfirmTitle"></h2><p id="accountConfirmText"></p>
+      <label id="accountDeleteLabel" hidden>Nhập đúng tên đăng nhập để xác nhận xóa<input id="accountDeleteName" autocomplete="off" /></label>
+      <p id="accountConfirmError" class="accounts-error" role="alert"></p>
+      <div class="accounts-actions"><button class="btn" type="button" data-close="accountConfirmDialog">Hủy</button><button id="accountConfirmSubmit" class="btn primary" type="submit">Xác nhận</button></div>
+    </form>
+  </dialog>
+  <script src="../api-config.js" defer></script>
+  <script src="accounts.js" defer></script>
+</body>
+</html>

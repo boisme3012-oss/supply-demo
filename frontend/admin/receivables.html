@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công nợ - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="receivables.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="receivables">
+  <p id="accessStatus" role="status">Đang kiểm tra quyền truy cập…</p>
+  <div class="app" id="receivablesApp" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView" aria-current="page"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+    </aside>
+    <main class="main debt-main">
+      <header class="page-header">
+        <div><div class="eyebrow">Quản lý công nợ</div><h1>Công nợ</h1><p class="page-desc">Quản lý hóa đơn và tiền phải thu sau giao hàng.</p></div>
+        <button class="btn" id="reloadBtn" type="button">Làm mới</button>
+      </header>
+      <div class="tabs business-tabs debt-tabs" role="tablist" aria-label="Danh mục công nợ">
+        <button class="tab active" type="button" role="tab" id="invoicesTab" aria-controls="debtPanel" aria-selected="true" data-tab="invoices">Danh mục hóa đơn</button>
+        <button class="tab" type="button" role="tab" id="debtHistoryTab" aria-controls="debtHistoryPanel" aria-selected="false" data-tab="debtHistory">Lịch sử công nợ</button>
+      </div>
+      <section id="debtPanel" role="tabpanel" aria-labelledby="invoicesTab" class="card section-card debt-card">
+        <div class="section-head product-toolbar debt-section-head">
+          <div>
+            <h2 class="section-title" id="debtSectionTitle">Danh mục hóa đơn</h2>
+            <div class="section-subtitle" id="debtSectionSubtitle">Theo dõi giá trị hóa đơn, số tiền đã thu và số dư còn phải thu.</div>
+          </div>
+          <div class="row-actions debt-section-actions">
+            <div id="tableSummary" class="business-summary debt-table-summary" aria-live="polite"></div>
+            <button class="row-btn" id="deleteSelectedRowsBtn" type="button" disabled>Xóa dòng đã chọn</button>
+          </div>
+        </div>
+        <div class="filter-row debt-toolbar">
+          <label class="debt-search">Tìm kiếm<input class="debt-filter-input" id="searchInput" type="search" placeholder="Khách hàng, số hóa đơn, số chứng từ…" autocomplete="off" /></label>
+          <label id="typeFilterLabel">Kênh<input class="debt-filter-input" id="typeFilter" type="search" placeholder="Tất cả" autocomplete="off" /></label>
+          <label id="customerFilterLabel">Khách hàng<input class="debt-filter-input" id="customerFilter" type="search" placeholder="Tất cả" autocomplete="off" /></label>
+          <label id="statusFilterLabel">Trạng thái<input class="debt-filter-input" id="statusFilter" type="search" placeholder="Tất cả" autocomplete="off" /></label>
+          <label>Khu vực<input class="debt-filter-input" id="regionFilter" type="search" placeholder="Tất cả" autocomplete="off" /></label>
+          <label id="creditTermFilterLabel">Hạn công nợ<input class="debt-filter-input" id="creditTermFilter" type="search" placeholder="Tất cả" autocomplete="off" /></label>
+          <button class="btn primary" id="addBtn" type="button">Thêm hóa đơn</button>
+        </div>
+        <p id="pageStatus" role="status" aria-live="polite"></p>
+        <p id="dataFreshness" class="debt-freshness"></p>
+        <div class="table-scroll debt-table-scroll"><table class="debt-table debt-invoice-table" id="invoiceTable"><colgroup id="tableColumns"></colgroup><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+        <div class="debt-table-footer"><span class="debt-table-hint">Cuộn ngang để xem đầy đủ các cột</span><div class="debt-pagination"><button class="btn" id="prevBtn" type="button">Trang trước</button><span id="pageInfo"></span><button class="btn" id="nextBtn" type="button">Trang sau</button></div></div>
+      </section>
+      <section id="debtHistoryPanel" role="tabpanel" aria-labelledby="debtHistoryTab" class="card section-card debt-card" hidden>
+        <p id="debtHistoryPageStatus" role="status" aria-live="polite"></p>
+        <div id="debtHistoryList">
+          <div class="section-head product-toolbar debt-section-head">
+            <div><h2 class="section-title">Lịch sử công nợ</h2><div class="section-subtitle">Bản lưu theo tháng import. Chi tiết mặc định mở lần import mới nhất của tháng.</div></div>
+            <div id="debtHistorySummary" class="business-summary debt-table-summary" aria-live="polite"></div>
+          </div>
+          <div class="table-scroll debt-table-scroll"><table class="debt-table debt-history-list"><thead><tr><th>Tháng công nợ</th><th>Import gần nhất</th><th>Tên file</th><th>Số lần import</th><th>Khách hàng</th><th>Hóa đơn</th><th class="debt-number">Còn phải thu (VND)</th><th>Thao tác</th></tr></thead><tbody id="debtHistoryListBody"></tbody></table></div>
+          <div class="debt-table-footer"><span class="debt-table-hint">Cuộn ngang để xem đầy đủ các cột</span></div>
+        </div>
+        <div id="debtHistoryDetail" hidden>
+          <div class="section-head product-toolbar debt-section-head">
+            <div><h2 id="debtHistoryTitle" class="section-title">Chi tiết công nợ</h2><div class="section-subtitle">Bản lưu tại thời điểm import, không thay đổi theo bảng công nợ hiện tại.</div></div>
+            <button class="btn" id="debtHistoryBack" type="button">Quay lại danh sách tháng</button>
+          </div>
+          <div class="debt-toolbar"><label class="debt-history-version" for="debtHistoryVersion">Lần import<select id="debtHistoryVersion" aria-label="Lần import"></select></label></div>
+          <p id="debtHistoryStatus" role="status" aria-live="polite"></p><button class="btn" id="debtHistoryRetry" type="button" hidden>Thử lại</button>
+          <div id="debtHistoryResults" hidden>
+            <p id="debtHistoryMeta" class="debt-freshness"></p>
+            <div class="table-scroll debt-table-scroll" id="debtHistoryScroll" aria-label="Bảng công nợ đã import; cuộn ngang để xem đầy đủ các cột"><table class="debt-table debt-invoice-table debt-history-table" id="debtHistoryTable"><colgroup id="debtHistoryColumns"></colgroup><thead id="debtHistoryHead"></thead><tbody id="debtHistoryBody"></tbody></table></div>
+            <div class="debt-table-footer"><span class="debt-table-hint">Cuộn ngang để xem đầy đủ các cột</span><div class="debt-pagination"><button class="btn" id="debtHistoryPrev" type="button">Trang trước</button><span id="debtHistoryPage"></span><button class="btn" id="debtHistoryNext" type="button">Trang sau</button></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="editDialog" aria-labelledby="editTitle">
+    <form id="editForm">
+      <div class="debt-dialog-head"><h2 id="editTitle"></h2><button class="btn" id="closeEditBtn" type="button">Đóng</button></div>
+      <div id="formFields" class="debt-form-grid"></div>
+      <p id="balancePreview" class="debt-balance" hidden></p>
+      <p id="formStatus" role="alert"></p>
+      <div id="conflictActions" hidden><button class="btn" id="compareBtn" type="button">Xem bản mới nhất để đối chiếu</button><p>Bản đang nhập vẫn được giữ trong biểu mẫu. Đóng và mở lại Điều chỉnh để bắt đầu từ bản mới.</p></div>
+      <div class="debt-dialog-actions"><button class="btn" id="cancelEditBtn" type="button">Hủy</button><button class="btn primary" id="saveBtn" type="submit">Lưu</button></div>
+    </form>
+  </dialog>
+  <dialog id="historyDialog" aria-labelledby="historyTitle"><div class="debt-dialog-head"><h2 id="historyTitle">Lịch sử thay đổi</h2><button class="btn" id="closeHistoryBtn" type="button">Đóng</button></div><div id="historyContent"></div></dialog>
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="receivables-history.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-return.js?v=demo1" defer></script>
+  <script src="task-handoff.js?v=demo1" defer></script>
+  <script src="receivables.js?v=demo1" defer></script>
+
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+</body>
+</html>

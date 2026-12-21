@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng hợp số liệu kinh doanh - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="business-summary.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="business-summary" data-view="businessSummaryView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView" aria-current="page"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu tổng hợp chỉ đọc
+      </div>
+    </aside>
+
+    <main class="main business-summary-main">
+      <section class="content view active" id="businessSummaryView">
+        <div class="page-header business-summary-page-head">
+          <div>
+            <div class="eyebrow">Business Intelligence</div>
+            <h1>Tổng hợp số liệu kinh doanh</h1>
+            <p class="page-desc">Theo dõi lượng bán đã ghi nhận, từng đợt bán và các dòng kinh doanh mới từ dữ liệu mẫu.</p>
+          </div>
+          <div class="business-summary-controls" aria-label="Bộ lọc kỳ báo cáo">
+            <label>Tháng
+              <input id="summaryMonthInput" type="month" />
+            </label>
+            <label>Ngày (tuỳ chọn)
+              <input id="summaryDayInput" type="date" />
+            </label>
+            <label>Ghi nhận theo
+              <select id="summaryBasisSelect" class="select">
+                <option value="sold">Ngày bán</option>
+                <option value="recorded">Ngày nhập ghi nhận</option>
+              </select>
+            </label>
+            <button class="btn primary" id="summaryRefreshBtn" type="button">Tải số liệu</button>
+          </div>
+        </div>
+
+        <div class="business-summary-status" id="businessSummaryStatus" role="status">Đang tải số liệu...</div>
+
+        <section class="business-summary-kpis" id="businessSummaryKpis" aria-label="Chỉ số tổng hợp"></section>
+
+        <div class="tabs business-summary-tabs" role="tablist" aria-label="Nội dung tổng hợp kinh doanh">
+          <button
+            class="tab active"
+            type="button"
+            role="tab"
+            id="businessSummarySalesRecordsTab"
+            aria-selected="true"
+            aria-controls="businessSummarySalesRecordsPanel"
+            data-business-summary-tab="sales-records"
+          >Ghi nhận bán hàng</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="businessSummaryNewSalesTab"
+            aria-selected="false"
+            aria-controls="businessSummaryNewSalesPanel"
+            data-business-summary-tab="new-sales"
+            tabindex="-1"
+          >Dòng bán hàng mới</button>
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id="businessSummaryNewTendersTab"
+            aria-selected="false"
+            aria-controls="businessSummaryNewTendersPanel"
+            data-business-summary-tab="new-tenders"
+            tabindex="-1"
+          >Dòng thầu mới</button>
+        </div>
+
+        <div class="business-summary-tab-stage">
+          <div
+            class="business-summary-tab-panel active"
+            id="businessSummarySalesRecordsPanel"
+            role="tabpanel"
+            aria-labelledby="businessSummarySalesRecordsTab"
+            aria-hidden="false"
+            data-business-summary-panel="sales-records"
+          >
+            <section class="business-summary-band business-summary-chart-section">
+              <div class="business-summary-section-head">
+                <div>
+                  <h2 id="businessSummaryPeriodTitle">Lượng bán theo tháng</h2>
+                  <p id="businessSummaryPeriodDescription">Tổng lượng bán và số đợt ghi nhận trong tháng đang chọn.</p>
+                </div>
+                <div class="business-summary-quality" id="businessSummaryQuality"></div>
+              </div>
+              <div class="business-summary-monthly-chart" id="businessSummaryMonthlyChart"></div>
+            </section>
+
+            <section class="business-summary-band business-summary-filter-band" id="businessSummaryRecordFilters">
+              <div class="business-summary-filter-head">
+                <div>
+                  <h2>Bộ lọc ghi nhận kinh doanh</h2>
+                  <p>Lọc đồng thời theo sản phẩm, khách hàng và người quản lí trong kỳ đang xem.</p>
+                </div>
+                <button class="row-btn" id="businessSummaryClearFilters" type="button">Xóa lọc</button>
+              </div>
+              <div class="business-summary-record-tools">
+                <div class="business-summary-multiselect" data-record-filter="product">
+                  <label for="businessSummaryProductFilter">Sản phẩm</label>
+                  <div class="business-summary-multiselect-control" data-filter-control="product">
+                    <div class="business-summary-filter-chips" data-filter-chips="product"></div>
+                    <input id="businessSummaryProductFilter" type="search" autocomplete="off" placeholder="Gõ/chọn sản phẩm..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="businessSummaryProductMenu" />
+                  </div>
+                  <div id="businessSummaryProductMenu" class="business-summary-filter-menu" data-filter-menu="product" role="listbox" aria-multiselectable="true" hidden></div>
+                </div>
+                <div class="business-summary-multiselect" data-record-filter="hospital">
+                  <label for="businessSummaryHospitalFilter">Khách hàng</label>
+                  <div class="business-summary-multiselect-control" data-filter-control="hospital">
+                    <div class="business-summary-filter-chips" data-filter-chips="hospital"></div>
+                    <input id="businessSummaryHospitalFilter" type="search" autocomplete="off" placeholder="Gõ/chọn khách hàng..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="businessSummaryHospitalMenu" />
+                  </div>
+                  <div id="businessSummaryHospitalMenu" class="business-summary-filter-menu" data-filter-menu="hospital" role="listbox" aria-multiselectable="true" hidden></div>
+                </div>
+                <div class="business-summary-multiselect" data-record-filter="manager">
+                  <label for="businessSummaryManagerFilter">Người quản lí</label>
+                  <div class="business-summary-multiselect-control" data-filter-control="manager">
+                    <div class="business-summary-filter-chips" data-filter-chips="manager"></div>
+                    <input id="businessSummaryManagerFilter" type="search" autocomplete="off" placeholder="Gõ/chọn người quản lí..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="businessSummaryManagerMenu" />
+                  </div>
+                  <div id="businessSummaryManagerMenu" class="business-summary-filter-menu" data-filter-menu="manager" role="listbox" aria-multiselectable="true" hidden></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="business-summary-band">
+              <div class="business-summary-section-head business-summary-record-head">
+                <div>
+                  <h2>Chi tiết từng đợt ghi nhận bán</h2>
+                  <p>NPP: giữ nguyên các lần ghi bán và doanh thu trước chuyển đổi. Đợt lấy hàng thực tế tính doanh thu theo số lượng × đơn giá của từng đợt; chưa có đơn giá thì chưa tính doanh thu. Ghi giao bệnh viện mới không tính vào báo cáo.</p>
+                </div>
+                <strong id="businessSummaryRecordCount">0 dòng</strong>
+              </div>
+              <div class="business-summary-table-scroll">
+                <table class="business-summary-table business-summary-sales-table">
+                  <thead>
+                    <tr>
+                      <th>Ngày bán</th>
+                      <th>Ngày ghi nhận</th>
+                      <th>Kênh</th>
+                      <th>Khách hàng</th>
+                      <th>Sản phẩm</th>
+                      <th class="number-cell">SL bán</th>
+                      <th class="number-cell">Đơn giá</th>
+                      <th class="number-cell">Thành tiền</th>
+                      <th>Người ghi</th>
+                      <th>Người quản lí</th>
+                      <th>Lô</th>
+                      <th>Kho</th>
+                      <th>Ghi chú</th>
+                    </tr>
+                  </thead>
+                  <tbody id="businessSummaryRecordsBody"></tbody>
+                </table>
+              </div>
+            </section>
+            </div>
+
+          <div
+            class="business-summary-tab-panel"
+            id="businessSummaryNewSalesPanel"
+            role="tabpanel"
+            aria-labelledby="businessSummaryNewSalesTab"
+            aria-hidden="true"
+            data-business-summary-panel="new-sales"
+          >
+          <section class="business-summary-band">
+            <div class="business-summary-section-head">
+              <div>
+                <h2>Dòng bán hàng mới</h2>
+                <p>Trong kỳ đang chọn, gồm cả dòng mới chuyển từ Dự thầu hoặc Sắp dự thầu.</p>
+              </div>
+              <strong id="businessSummaryNewSalesCount">0 dòng</strong>
+            </div>
+            <div class="business-summary-table-scroll">
+              <table class="business-summary-table business-summary-event-table">
+                <thead><tr><th>Ngày tạo/chuyển</th><th>Loại</th><th>Kênh</th><th>Khách hàng</th><th>Sản phẩm</th><th>Khu vực</th><th>Người quản lí</th><th>Trạng thái</th></tr></thead>
+                <tbody id="businessSummaryNewSalesBody"></tbody>
+              </table>
+            </div>
+          </section>
+          </div>
+
+          <div
+            class="business-summary-tab-panel"
+            id="businessSummaryNewTendersPanel"
+            role="tabpanel"
+            aria-labelledby="businessSummaryNewTendersTab"
+            aria-hidden="true"
+            data-business-summary-panel="new-tenders"
+          >
+          <section class="business-summary-band">
+            <div class="business-summary-section-head">
+              <div>
+                <h2>Dòng thầu mới</h2>
+                <p>Các dòng Dự thầu và Sắp dự thầu được tạo trong kỳ đang chọn.</p>
+              </div>
+              <strong id="businessSummaryNewTendersCount">0 dòng</strong>
+            </div>
+            <div class="business-summary-table-scroll">
+              <table class="business-summary-table business-summary-event-table">
+                <thead><tr><th>Ngày tạo</th><th>Loại</th><th>Kênh</th><th>Khách hàng</th><th>Sản phẩm</th><th>Khu vực</th><th>Người quản lí</th><th>Trạng thái</th></tr></thead>
+                <tbody id="businessSummaryNewTendersBody"></tbody>
+              </table>
+            </div>
+          </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="business-summary.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+</body>
+</html>

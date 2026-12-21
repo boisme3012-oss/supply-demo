@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghi chú - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="notes.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="notes" data-view="notesView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView" aria-current="page"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+    </aside>
+
+    <main class="main notes-main">
+      <section class="content view active" id="notesView">
+        <div class="page-header notes-page-header">
+          <div>
+            <div class="eyebrow">Shared Notes</div>
+            <h1>Ghi chú</h1>
+            <p class="page-desc">Nơi lưu các ghi chú dùng chung để tất cả tài khoản cùng theo dõi.</p>
+          </div>
+          <button class="btn primary hidden" id="addNoteBtn" type="button">Thêm ghi chú</button>
+        </div>
+
+        <div class="notes-status" id="notesStatus" role="status" aria-live="polite">Đang tải ghi chú...</div>
+
+        <section class="card notes-card" aria-labelledby="notesListTitle">
+          <div class="notes-card-head">
+            <div>
+              <h2 id="notesListTitle">Danh sách ghi chú</h2>
+              <p id="notesSummary">Đang tải dữ liệu...</p>
+            </div>
+          </div>
+          <div class="notes-table-scroll">
+            <table class="notes-table">
+              <thead>
+                <tr>
+                  <th class="notes-index-column">STT</th>
+                  <th>Tiêu đề</th>
+                  <th>Nội dung</th>
+                  <th>Cập nhật</th>
+                  <th class="notes-action-column">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="notesTableBody">
+                <tr><td colspan="5" class="notes-empty">Đang tải ghi chú...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="notes-modal hidden" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <form class="notes-modal-panel" id="noteForm">
+      <div class="notes-modal-head">
+        <div>
+          <div class="eyebrow">Nội dung ghi chú</div>
+          <h2 id="noteModalTitle">Thêm ghi chú</h2>
+        </div>
+        <button class="icon-btn" id="closeNoteModalBtn" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="notes-modal-body">
+        <label for="noteTitleInput">Tiêu đề
+          <input id="noteTitleInput" name="title" type="text" maxlength="200" required autocomplete="off" lang="vi" spellcheck="true" />
+        </label>
+        <label for="noteContentInput">Nội dung
+          <textarea id="noteContentInput" name="content" maxlength="20000" rows="10" required lang="vi" spellcheck="true"></textarea>
+        </label>
+        <div class="notes-form-message hidden" id="noteFormMessage" role="alert"></div>
+      </div>
+      <div class="notes-modal-actions">
+        <button class="btn" id="cancelNoteBtn" type="button">Hủy</button>
+        <button class="btn primary" id="saveNoteBtn" type="submit">Lưu ghi chú</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="notes.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+.accounts-main { min-width: 0; }
+.accounts-heading, .accounts-actions, .accounts-filters { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.accounts-heading { justify-content:space-between; margin-bottom:20px; }
+.accounts-heading h1 { margin:0 0 6px; }
+.accounts-heading p, .accounts-hint, #accountCount { color:#64748b; font-size:13px; }
+.accounts-card { background:white; border:1px solid #e2e8f0; border-radius:14px; padding:20px; }
+.accounts-filters { margin-bottom:20px; align-items:end; }
+.accounts-filters label:first-child { min-width:240px; flex:1; }
+.accounts-main label, .accounts-dialog label { display:grid; gap:7px; font-size:13px; font-weight:600; }
+.accounts-main input, .accounts-main select, .accounts-dialog input:not([type=checkbox]), .accounts-dialog select { padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; background:white; color:#0f172a; width:100%; box-sizing:border-box; }
+.accounts-table-wrap { overflow:auto; }
+.accounts-table { width:100%; border-collapse:collapse; }
+.accounts-table th, .accounts-table td { text-align:left; padding:14px 12px; border-bottom:1px solid #e2e8f0; }
+.accounts-table th { color:#64748b; font-size:12px; }
+.accounts-table td { font-size:14px; }
+.accounts-pill { display:inline-block; padding:5px 9px; border-radius:20px; background:#ecfdf5; color:#047857; font-size:12px; white-space:nowrap; }
+.accounts-pill.disabled { background:#f1f5f9; color:#64748b; }
+.accounts-delete { color:#b91c1c; }
+.accounts-dialog { width:min(460px, calc(100vw - 40px)); border:1px solid #e2e8f0; border-radius:16px; padding:24px; box-shadow:0 24px 80px #0003; }
+.accounts-dialog::backdrop { background:#0f172a66; }
+.accounts-dialog form { display:grid; gap:15px; }
+.accounts-dialog h2, .accounts-dialog p { margin:0; }
+.accounts-dialog .accounts-actions { justify-content:flex-end; margin-top:8px; }
+.accounts-dialog .accounts-check { display:flex; align-items:center; font-weight:400; }
+.accounts-error, #accountStatus.accounts-error { color:#b91c1c; }
+.accounts-hint { line-height:1.6; }
+.accounts-main [hidden], .accounts-dialog [hidden] { display:none !important; }
+.accounts-main button:disabled, .accounts-dialog button:disabled { opacity:.5; cursor:default; }
+.sidebar-footer #accountLogout { margin-left:10px; }
+@media(max-width:700px) { .accounts-card {padding:12px;} .accounts-table th,.accounts-table td {padding:10px 8px;} }
+body[data-page="accounts"] .accounts-main { padding:28px; }
+body[data-page="accounts"] .nav a { text-decoration:none; }
+body[data-page="accounts"] .sidebar-footer { display:flex; align-items:center; justify-content:space-between; gap:8px; position:fixed; bottom:16px; left:16px; width:236px; padding:10px; box-sizing:border-box; border:1px solid #e2e8f0; background:white; border-radius:10px; font-size:12px; }
+body[data-page="accounts"] .sidebar-footer strong { overflow:hidden; text-overflow:ellipsis; }
+body[data-page="accounts"].sidebar-collapsed .sidebar-footer { display:none; }
+@media(max-width:900px) { body[data-page="accounts"] .accounts-main {padding:20px 16px;} }

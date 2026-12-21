@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghi nhận bán hàng - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="sales-record" data-view="businessSaleRecordView" data-business-tab="executing">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing" aria-current="page"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu mô phỏng<br />
+        Lưu cục bộ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, địa bàn, gói thầu..." />
+        </div>
+        <button class="select">Kỳ: chưa chọn</button>
+        <button class="btn primary">Xuất báo cáo</button>
+        <div class="avatar">A</div>
+      </header>
+
+      <section class="content view active" id="businessSaleRecordView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Bán hàng</div>
+            <h1 id="businessSaleRecordTitle">Ghi nhận bán hàng</h1>
+            <p class="page-desc" id="businessSaleRecordDesc">Ghi nhận từng lần bán cho deal đang chọn.</p>
+          </div>
+          <div class="module-actions">
+            <a class="btn" id="businessSaleRecordBackLink" href="sales.html">Quay lại bán hàng</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid business-sale-record-kpi-grid" id="businessSaleRecordCards"></div>
+
+        <div class="card section-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Các lần bán đã ghi nhận</h2>
+              <div class="section-subtitle" id="businessSaleRecordSubtitle">Bấm dấu + để nhập ngày bán và số lượng bán mới.</div>
+            </div>
+            <div class="business-sale-record-stepper" aria-label="Điều khiển ghi nhận bán hàng">
+              <button class="btn primary business-sale-record-icon-btn" id="openBusinessSaleRecordEntryBtn" type="button" aria-label="Thêm lần bán"><span>+</span></button>
+            </div>
+          </div>
+
+          <div class="import-result hidden" id="businessSaleRecordActionMessage" role="status" aria-live="polite"></div>
+
+          <form class="business-sale-record-page-form hidden" id="businessSaleRecordPageForm">
+            <div class="form-grid">
+              <label>Ngày bán<input name="sold_date" placeholder="dd - mm - yyyy" required /></label>
+              <label>Số lượng bán<input class="formatted-number-input" name="sold_quantity" type="text" inputmode="numeric" required /></label>
+              <label class="hidden" id="businessSaleRecordUnitPriceField">Giá bán<input class="formatted-number-input" name="unit_price" type="text" inputmode="numeric" /></label>
+              <label id="businessSaleRecordStockLotField">Lô trừ tồn<select name="stock_row_id" id="businessSaleRecordStockLotSelect"></select></label>
+              <label class="span-2">Ghi chú<input name="note" placeholder="Ghi chú nội bộ nếu cần" /></label>
+            </div>
+            <div class="import-result hidden business-sale-record-message"></div>
+            <div class="form-actions">
+              <button class="btn" type="button" id="cancelBusinessSaleRecordEntryBtn">Hủy</button>
+              <button class="btn primary" type="submit">Lưu ghi nhận</button>
+            </div>
+          </form>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày bán</th>
+                  <th>Số lượng bán</th>
+                  <th class="hidden" id="businessSaleRecordUnitPriceHeader">Giá bán</th>
+                  <th>Lô trừ tồn</th>
+                  <th>Ghi chú</th>
+                  <th>Người ghi nhận</th>
+                  <th>Thời gian nhập</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="businessSaleRecordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+</body>
+</html>

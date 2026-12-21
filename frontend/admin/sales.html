@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="stylesheet" href="business-region-assignment.css?v=demo1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bán hàng - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="sales" data-view="businessPlanView" data-business-tab="executing">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item active" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing" aria-current="page"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu mô phỏng<br />
+        Lưu cục bộ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, địa bàn, gói thầu..." />
+        </div>
+        <button class="select">Kỳ: chưa chọn</button>
+        <button class="btn primary">Xuất báo cáo</button>
+        <div class="avatar">A</div>
+      </header>
+
+<section class="content view active" id="businessPlanView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" id="businessEyebrow">Business Plan</div>
+            <h1 id="businessPageTitle">Module Bán hàng</h1>
+            <p class="page-desc" id="businessPageDesc">
+              Gom nhu cầu kinh doanh, thầu, địa bàn, NPP và đại lý để theo dõi sản phẩm đang triển khai ở đâu, đã giao bao nhiêu, còn lại bao nhiêu và khu vực nào cần thúc đẩy.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpi-grid business-kpi-grid" id="businessKpiGrid"></div>
+
+        <section class="card section-card sales-approval-inbox hidden" id="salesApprovalInbox">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Hộp chờ duyệt AI</h2>
+              <div class="section-subtitle">AI chỉ tạo bản nháp. Deal và tồn kho chỉ thay đổi sau khi người có quyền duyệt.</div>
+            </div>
+            <div class="row-actions">
+              <select class="select sales-approval-status-filter" id="salesApprovalStatusFilter" aria-label="Lọc trạng thái bản nháp">
+                <option value="pending_review">Chờ duyệt</option>
+                <option value="returned">Đã trả lại</option>
+                <option value="rejected">Đã từ chối</option>
+                <option value="approved">Đã duyệt</option>
+                <option value="rolled_back">Đã hoàn tác</option>
+                <option value="">Tất cả</option>
+              </select>
+              <button class="row-btn" id="refreshSalesApprovalsBtn" type="button">Tải lại</button>
+            </div>
+          </div>
+          <div class="import-result hidden" id="salesApprovalMessage"></div>
+          <div class="table-scroll sales-approval-table-scroll">
+            <table class="sales-approval-table">
+              <thead>
+                <tr id="salesApprovalTableHead">
+                  <th>Deal hiện tại</th>
+                  <th>AI đề xuất</th>
+                  <th>Nguồn và kiểm tra</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="salesApprovalTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="card section-card filter-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title" id="businessFilterTitle">Bộ lọc bán hàng</h2>
+              <div class="section-subtitle" id="businessFilterSubtitle">Lọc đồng thời theo sản phẩm, khu vực, địa bàn, NCC, đại lý / đối tác, người quản lí, phân quyền, lưu ý, đơn vị thầu, số QĐTT, số IB và tình trạng.</div>
+            </div>
+            <button class="row-btn" id="resetBusinessFiltersBtn">Xóa lọc</button>
+          </div>
+          <div class="filter-grid">
+            <label>Sản phẩm<input id="businessProductFilter" type="search" placeholder="Tìm tên sản phẩm..." /></label>
+            <label>Khu vực<input id="businessRegionFilter" list="businessRegionFilterList" placeholder="Tất cả khu vực" /></label>
+            <label>Địa bàn<input id="businessAreaFilter" list="businessAreaFilterList" placeholder="Tất cả địa bàn" /></label>
+            <label>Người quản lí<input id="businessManagerFilter" list="businessManagerFilterList" placeholder="Tất cả người quản lí" /></label>
+            <label>Phân quyền<input id="businessAssignmentFilter" list="businessAssignmentFilterList" placeholder="Tất cả phân quyền" /></label>
+            <label>Lưu ý<input id="businessAttentionFilter" type="search" placeholder="Tìm nội dung lưu ý..." /></label>
+            <label>Đơn vị thầu<input id="businessUnitFilter" list="businessUnitFilterList" placeholder="Tất cả đơn vị thầu" /></label>
+            <label>Trạng thái<input id="businessStatusFilter" list="businessStatusFilterList" placeholder="Tất cả trạng thái" /></label>
+            <label>Số QĐTT<input id="businessDecisionNumberFilter" list="businessDecisionNumberFilterList" placeholder="Tìm số QĐTT..." /></label>
+            <label>Số IB<input id="businessIbNumberFilter" list="businessIbNumberFilterList" placeholder="Tìm số IB..." /></label>
+            <label>Hình thức<input id="businessFormFilter" list="businessFormFilterList" placeholder="Tất cả hình thức" /></label>
+            <label>Tiến độ<input id="businessProgressFilter" list="businessProgressFilterList" placeholder="Tất cả tiến độ" /></label>
+            <label class="business-filter-hidden">NCC<input id="businessSupplierFilter" list="businessSupplierFilterList" placeholder="Tất cả NCC" /></label>
+            <label class="business-filter-hidden">Đại lý / Đối tác<input id="businessDealerFilter" type="search" list="businessDealerFilterList" placeholder="Tìm đại lý / đối tác..." /></label>
+            <label>Khoảng thời gian<input id="businessPeriodFilter" type="month" /></label>
+            <label>Nguồn dữ liệu<input id="businessSourceFilter" list="businessSourceFilterList" placeholder="Tất cả nguồn" /></label>
+          </div>
+        </div>
+
+        <div class="tabs business-tabs">
+          <button class="tab active" data-business-tab="executing" data-business-group="sales">Quản lí địa bàn</button>
+          <button class="tab" data-business-tab="npp" data-business-group="sales">NPP</button>
+          <button class="tab" data-business-tab="dealers" data-business-group="sales">Đại lý</button>
+          <button class="tab" data-business-tab="tenders" data-business-group="tender">Dự thầu</button>
+          <button class="tab" data-business-tab="upcoming" data-business-group="tender">Sắp dự thầu</button>
+          <button class="tab" data-business-tab="planned" data-business-group="tender">Dự kiến thầu</button>
+          <div class="business-tab-actions">
+            <button class="row-btn" id="addBusinessRowBtn">Thêm dòng QLDB</button>
+          </div>
+        </div>
+
+        <form class="card section-card product-form hidden" id="businessRowForm">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="businessRowFormTitle">Thêm dòng QLDB</h2>
+              <div class="section-subtitle" id="businessRowFormSubtitle">Nhập một dòng cho tab hiện tại.</div>
+            </div>
+          </div>
+          <div class="form-grid" id="businessRowFormFields"></div>
+          <div class="import-result hidden" id="businessRowFormMessage"></div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="cancelBusinessRowFormBtn">Hủy</button>
+            <button class="btn primary" type="submit">Lưu</button>
+          </div>
+        </form>
+
+        <div class="card section-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title" id="businessSectionTitle">Quản lí địa bàn</h2>
+              <div class="section-subtitle" id="businessSectionSubtitle">Nguồn: 1. QLDB</div>
+            </div>
+            <div class="row-actions inventory-table-actions">
+              <div class="business-summary" id="businessSummary"></div>
+              <button class="row-btn" id="deleteSelectedBusinessRowsBtn" disabled>Đưa vào Lưu trữ</button>
+            </div>
+          </div>
+          <div class="import-result hidden" id="businessMutationResult"></div>
+          <div class="xddm-logic-warning-panel business-npp-logic-warning-panel hidden" id="businessNppStockWarningPanel" aria-live="polite"></div>
+          <div class="table-scroll business-table-scroll">
+            <table>
+              <thead id="businessTableHead"></thead>
+              <tbody id="businessTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="task-return.js?v=demo1" defer></script>
+  <script src="task-handoff.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../shared/npp-stock-balance.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+
+  <script src="business-region-assignment.js?v=demo1" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.demo-local*/
+.demo-new-*/
+node_modules/
+.env*
+*.log
+*.zip
+.DS_Store

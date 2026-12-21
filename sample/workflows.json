@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    {
+      "contextLabel": "Công việc chung",
+      "objectName": "Kiểm tra tồn kho mẫu",
+      "action": "Đối chiếu các lần trừ lô LO-A01.",
+      "performers": [
+        "demo.area1",
+        "demo.sales"
+      ],
+      "viewers": [
+        "demo.read"
+      ]
+    },
+    {
+      "contextLabel": "Quản lí địa bàn",
+      "objectName": "Bệnh viện mô phỏng 01 · MẪU ALPHA",
+      "sourceRef": {
+        "tab": "executing",
+        "rowId": "executing-1"
+      },
+      "action": "Xác nhận số lượng giao trực tiếp của MẪU ALPHA.",
+      "performers": [
+        "demo.area2"
+      ],
+      "viewers": [
+        "demo.read",
+        "demo.area1"
+      ]
+    }
+  ],
+  "invoice": {
+    "customerName": "Đại lý mô phỏng 01",
+    "invoice": {
+      "invoiceNumber": "DEMO-INV-A",
+      "invoiceDate": "2026-11-19",
+      "dueDate": "2027-01-19",
+      "amount": 200000,
+      "openingCollected": 50000,
+      "openingDate": "2026-11-25",
+      "description": "Giao 200 viên MẪU ALPHA cho đại lý mẫu"
+    }
+  },
+  "territories": [
+    {
+      "region": "Khu mẫu A",
+      "area": "Bệnh viện mô phỏng 01",
+      "name": "Nhân sự mô phỏng A",
+      "distributor": "NPP mô phỏng 01"
+    },
+    {
+      "region": "Khu mẫu B",
+      "area": "Bệnh viện mô phỏng 02",
+      "name": "Nhân sự mô phỏng B",
+      "distributor": "NPP mô phỏng 02"
+    }
+  ]
+}

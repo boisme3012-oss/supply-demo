@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đánh giá triển khai — Đơn vị mẫu</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+  <link rel="stylesheet" href="crm.css?v=demo1" />
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="crm">
+  <div class="app">
+    <button class="sidebar-toggle" id="crmSidebarToggle" type="button" aria-label="Ẩn thanh điều hướng" aria-pressed="false">‹</button>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">SD</div><div><div class="brand-title">Supply Demo</div><div class="brand-subtitle">Dữ liệu giả lập</div></div></div>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a class="nav-item" href="index.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html"><span class="nav-icon">01</span> CDCC</a>
+        <a class="nav-item" href="products.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html"><span class="nav-icon">02</span> Sản phẩm</a>
+        <a class="nav-item" href="inventory.html" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</a>
+        <a class="nav-item" href="sales.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html"><span class="nav-icon">04</span> Bán hàng</a>
+        <a class="nav-item" href="tenders.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</a>
+        <a class="nav-item" href="business-summary.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html"><span class="nav-icon">06</span> Tổng hợp KD</a>
+        <a class="nav-item" href="archive.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html"><span class="nav-icon">07</span> Lưu trữ</a>
+        <a class="nav-item" href="xddm.html" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html"><span class="nav-icon">08</span> XDDM</a>
+        <a class="nav-item" href="notes.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html"><span class="nav-icon">09</span> Ghi chú</a>
+        <a class="nav-item" href="activity.html" data-nav-roles="admin" data-module="activity" data-page-url="activity.html"><span class="nav-icon">10</span> Hoạt động</a>
+        <a class="nav-item" href="receivables.html" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html"><span class="nav-icon">11</span> Công nợ</a>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item active" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true" aria-current="page"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <a class="nav-item" href="settings.html" data-nav-roles="admin" data-module="settings" data-page-url="settings.html"><span class="nav-icon">14</span> Cài đặt hệ thống</a>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+      <div class="sidebar-footer"><strong>Đánh giá triển khai</strong><br />Khu vực · Người triển khai</div>
+    </aside>
+    <main class="main crm-main">
+      <header class="crm-heading"><div><h1>Đánh giá triển khai</h1><p class="crm-description">Quản lý khu vực, địa bàn và người triển khai.</p></div></header>
+      <div class="crm-tabs" role="tablist" aria-label="Đánh giá triển khai">
+        <button id="crmTabCapacity" type="button" role="tab" aria-controls="crmTablePanel" aria-selected="true" data-crm-tab="capacity">Người triển khai</button>
+        <button id="crmTabTerritories" type="button" role="tab" aria-controls="crmTablePanel" aria-selected="false" data-crm-tab="territories">Khu vực</button>
+      </div>
+      <p id="crmStatus" role="status" aria-live="polite">Đang tải Đánh giá triển khai…</p>
+      <a id="crmLogin" href="login.html" class="btn" hidden>Đăng nhập</a>
+      <div id="crmContent" hidden>
+        <section id="crmTablePanel" class="crm-card" role="tabpanel" aria-labelledby="crmTabCapacity">
+          <div id="crmRegionBreadcrumb" class="crm-region-breadcrumb" hidden><button id="crmBackToRegions" type="button" class="btn">← Tất cả khu vực</button><span aria-hidden="true">/</span><strong id="crmCurrentRegion"></strong></div>
+          <div class="crm-toolbar"><div><h2 id="crmTitle">Địa bàn</h2><p id="crmDescription" class="crm-description"></p></div><div class="crm-toolbar-actions"><span id="crmCount" class="crm-muted"></span><button class="btn" id="crmArchive" type="button" disabled hidden>Đưa vào Lưu trữ</button><button class="btn primary" id="crmAdd" type="button">+ Thêm địa bàn</button></div></div>
+          <div id="crmTerritoryFilters" class="crm-territory-filters">
+            <div class="crm-filter-toolbar"><span class="crm-muted">Lọc theo khu vực và địa bàn.</span><button class="row-btn" id="crmResetTerritoryFilters" type="button" disabled>Xóa lọc</button></div>
+            <div class="crm-filter-grid">
+              <div class="crm-filter-field"><label for="crmRegionFilter">Khu vực</label><div class="filter-dropdown-host filter-input-host">
+                <input id="crmRegionFilter" data-territory-filter="region" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="crmRegionFilterDropdown" placeholder="Tất cả khu vực" autocomplete="off" />
+                <button id="crmRegionFilterClear" type="button" class="filter-clear-btn" aria-label="Xóa lọc khu vực">×</button><div id="crmRegionFilterDropdown" class="filter-option-menu" role="listbox" aria-label="Khu vực" hidden></div>
+              </div></div>
+              <div class="crm-filter-field"><label for="crmAreaFilter">Địa bàn</label><div class="filter-dropdown-host filter-input-host">
+                <input id="crmAreaFilter" data-territory-filter="area" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="crmAreaFilterDropdown" placeholder="Tất cả địa bàn" autocomplete="off" />
+                <button id="crmAreaFilterClear" type="button" class="filter-clear-btn" aria-label="Xóa lọc địa bàn">×</button><div id="crmAreaFilterDropdown" class="filter-option-menu" role="listbox" aria-label="Địa bàn" hidden></div>
+              </div></div>
+            </div>
+          </div>
+          <div id="crmCapacityFilters" class="crm-capacity-filters" hidden>
+            <div class="crm-filter-field" data-capacity-kind="retail" hidden><label for="crmNppNameFilter">Tên NPP</label><div class="filter-dropdown-host filter-input-host">
+              <input id="crmNppNameFilter" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="crmNppNameFilterDropdown" placeholder="Tìm tên NPP..." autocomplete="off" />
+              <button id="crmNppNameFilterClear" type="button" class="filter-clear-btn" aria-label="Xóa lọc tên NPP">×</button><div id="crmNppNameFilterDropdown" class="filter-option-menu" role="listbox" aria-label="Tên NPP" hidden></div>
+            </div></div>
+            <div class="crm-filter-field" data-capacity-kind="retail" hidden><label for="crmQldbNameFilter">Tên QLĐB</label><div class="filter-dropdown-host filter-input-host">
+              <input id="crmQldbNameFilter" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="crmQldbNameFilterDropdown" placeholder="Tìm tên QLĐB..." autocomplete="off" />
+              <button id="crmQldbNameFilterClear" type="button" class="filter-clear-btn" aria-label="Xóa lọc tên QLĐB">×</button><div id="crmQldbNameFilterDropdown" class="filter-option-menu" role="listbox" aria-label="Tên QLĐB" hidden></div>
+            </div></div>
+            <div class="crm-filter-field" data-capacity-kind="retail" hidden><label for="crmRetailAreaFilter">Địa bàn triển khai</label><div class="filter-dropdown-host filter-input-host"><input id="crmRetailAreaFilter" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="crmRetailAreaFilterDropdown" placeholder="Tìm địa bàn / khu vực…" autocomplete="off"/><button id="crmRetailAreaFilterClear" type="button" class="filter-clear-btn" aria-label="Xóa lọc địa bàn">×</button><div id="crmRetailAreaFilterDropdown" class="filter-option-menu" role="listbox" aria-label="Địa bàn triển khai" hidden></div></div></div>
+          </div>
+          <div class="crm-scroll" tabindex="0" role="region" aria-label="Bảng Đánh giá triển khai"><table class="crm-table"><thead id="crmTableHead"></thead><tbody id="crmTableBody"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="crmDialog" aria-labelledby="crmDialogTitle">
+    <form id="crmForm">
+      <div class="crm-dialog-head"><h2 id="crmDialogTitle"></h2><button id="crmCloseDialog" type="button" class="btn" aria-label="Đóng biểu mẫu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button></div>
+      <div id="crmRegionFields" hidden><label>Tên khu vực<input id="crmRegionName" type="text" maxlength="200" autocomplete="off" placeholder="Ví dụ: Khu mẫu A, Khu mẫu B…" /></label><p class="crm-description">Tìm NPP, mở danh sách QLĐB rồi bấm Chọn để thêm vào khu vực này.</p><div id="crmRegionPeople"></div><label class="crm-region-note">Ghi chú<textarea id="crmRegionNote" rows="3" maxlength="5000" placeholder="Nhập ghi chú cho khu vực…"></textarea></label></div>
+      <div id="crmPersonFields"><label><span id="crmNameLabel">Tên QLĐB</span><input id="crmName" type="text" maxlength="200" autocomplete="off" /></label></div>
+      <section id="crmRetailFields" hidden></section>
+      <section id="crmPersonTerritoryFields" hidden><h3>Địa bàn triển khai</h3><p class="crm-description">Chọn các địa bàn triển khai của đại lý này.</p><div class="crm-territory-picker" id="crmPersonTerritoryPicker">
+          <div class="crm-picker-summary"><span id="crmPersonTerritoryCount" role="status" aria-live="polite"></span><button type="button" class="btn" id="crmPersonTerritoryToggle" aria-controls="crmPersonTerritoryPanel" aria-expanded="false">Chọn địa bàn</button></div>
+          <p id="crmPersonTerritorySelected" class="crm-picker-selected crm-muted"></p>
+          <div id="crmPersonTerritoryPanel" class="crm-picker-panel" hidden>
+            <label class="crm-picker-search">Tìm địa bàn / khu vực<input id="crmPersonTerritory" type="search" autocomplete="off" placeholder="Nhập tên địa bàn hoặc khu vực…" aria-label="Tìm địa bàn triển khai" /></label>
+            <div class="crm-picker-tools"><span id="crmPersonTerritoryMatches" class="crm-muted"></span><button type="button" class="row-btn" id="crmPersonTerritoryClear">Bỏ chọn tất cả</button><button type="button" class="row-btn" id="crmPersonTerritoryClose">Đóng</button></div>
+            <div id="crmPersonTerritories" class="crm-picker-options" role="group" aria-label="Địa bàn triển khai"></div>
+          </div>
+        </div></section>
+      <div id="crmTerritoryFields" hidden>
+        <div class="crm-fields"><label>Khu vực<input id="crmRegion" type="text" maxlength="200" placeholder="Ví dụ: Khu mẫu A" /></label><div><label>Địa bàn<input id="crmArea" type="text" maxlength="200" placeholder="Nhập tên địa bàn" /></label><div id="crmExtraTerritories"></div><button type="button" class="btn" id="crmAddTerritoryRow">+ Thêm địa bàn cùng khu vực</button></div></div>
+      </div>
+      <aside id="crmTerritoryLegacyNoteBox" class="crm-legacy-note" hidden><strong>Ghi chú cũ của địa bàn</strong><p id="crmTerritoryLegacyNote"></p></aside>
+      <section id="crmTerritoryPeopleFields" hidden><h3>NPP – QLĐB phụ trách địa bàn</h3><p class="crm-description">Chọn các cặp NPP – QLĐB đã có trong khu vực. Một địa bàn có thể có nhiều NPP và QLĐB. Mỗi QLĐB có ghi chú riêng tại địa bàn này.</p><div id="crmTerritoryPeople"></div></section>
+      <p id="crmFormError" role="alert"></p>
+      <div class="crm-dialog-actions"><button type="button" class="btn" id="crmCancel">Hủy</button><button type="submit" class="btn primary" id="crmSave">Lưu</button></div>
+    </form>
+  </dialog>
+  <dialog id="crmArchiveDialog" aria-labelledby="crmArchiveTitle"><div class="crm-archive-dialog-content"><h2 id="crmArchiveTitle">Đưa vào Lưu trữ</h2><p id="crmArchiveMessage"></p><ul id="crmArchiveList"></ul><p id="crmArchiveError" role="alert"></p><div class="crm-dialog-actions"><button type="button" class="btn" id="crmArchiveCancel">Hủy</button><button type="button" class="btn primary" id="crmArchiveConfirm">Đưa vào Lưu trữ</button></div></div></dialog>
+  <script src="../api-config.js" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-region-people.js?v=demo1" defer></script>
+  <script src="crm-retail.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="crm.js?v=demo1" defer></script>
+</body>
+</html>

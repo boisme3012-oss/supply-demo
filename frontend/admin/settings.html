@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt - Supply Demo</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../style.css?v=demo1" />
+
+  <script src="task-navigation.js?v=demo1"></script>
+</head>
+<body data-page="settings" data-view="settingsView">
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <div class="brand-title">Supply Demo</div>
+          <div class="brand-subtitle">Dữ liệu giả lập</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Điều hướng chính">
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="cdcc" data-page-url="index.html" data-view="cdccView"><span class="nav-icon">01</span> CDCC</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="products" data-page-url="products.html" data-view="productsView"><span class="nav-icon">02</span> Sản phẩm</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_bhcdcc admin_cdcc admin_ptsp" data-module="inventoryPurchase" data-page-url="inventory.html" data-view="inventoryPurchaseView"><span class="nav-icon">03</span> Tồn kho &amp; Mua hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_ptsp qldb" data-module="sales" data-page-url="sales.html" data-view="businessPlanView" data-business-default-tab="executing"><span class="nav-icon">04</span> Bán hàng</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="tenders" data-page-url="tenders.html" data-view="businessPlanView" data-business-default-tab="tenders"><span class="nav-icon">05</span> Thầu &amp; Dự kiến thầu</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc qldb" data-module="sales" data-page-url="business-summary.html" data-view="businessSummaryView"><span class="nav-icon">06</span> Tổng hợp KD</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-module="archive" data-page-url="archive.html" data-view="archiveView"><span class="nav-icon">07</span> Lưu trữ</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager admin_xddm manager_xddm admin_bhcdcc" data-module="xddm" data-page-url="xddm.html" data-view="xddmView"><span class="nav-icon">08</span> XDDM</button>
+        <button class="nav-item" type="button" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp qldb" data-module="notes" data-page-url="notes.html" data-view="notesView"><span class="nav-icon">09</span> Ghi chú</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="activity" data-page-url="activity.html" data-view="activityView"><span class="nav-icon">10</span> Hoạt động</button>
+        <button class="nav-item" type="button" data-nav-roles="admin" data-module="receivables" data-page-url="receivables.html" data-view="receivablesView"><span class="nav-icon">11</span> Công nợ</button>
+        <a class="nav-item" href="tasks.html" data-nav-roles="admin manager viewer admin_xddm manager_xddm admin_bhcdcc admin_cdcc admin_ptsp" data-task-nav="true"><span class="nav-icon">12</span> Giao việc KD</a>
+        <a class="nav-item" href="crm.html" data-nav-roles="admin manager" data-crm-nav="true"><span class="nav-icon">13</span> Đánh giá triển khai</a>
+        <button class="nav-item active" type="button" data-nav-roles="admin" data-module="settings" data-page-url="settings.html" data-view="settingsView" aria-current="page"><span class="nav-icon">14</span> Cài đặt hệ thống</button>
+        <a class="nav-item" href="accounts.html" data-nav-roles="admin" data-module="accounts" data-page-url="accounts.html"><span class="nav-icon">15</span> Kiểm soát tài khoản</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Admin</strong><br />
+        Dữ liệu mô phỏng<br />
+        Lưu cục bộ trên máy này
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="text" placeholder="Tìm sản phẩm, địa bàn, gói thầu..." />
+        </div>
+        <button class="select">Kỳ: chưa chọn</button>
+        <button class="btn primary">Xuất báo cáo</button>
+        <div class="avatar">A</div>
+      </header>
+
+<section class="content view active" id="settingsView">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">System Control</div>
+            <h1>Module Cài đặt hệ thống</h1>
+            <p class="page-desc">
+              Xem nguồn dữ liệu, vai trò mẫu và tải bản sao JSON trên máy này.
+            </p>
+          </div>
+          <div class="status-strip">
+            <span class="pulse"></span>
+            JSON cục bộ
+          </div>
+        </div>
+
+        <div class="kpi-grid settings-kpi-grid" id="settingsKpiGrid"></div>
+
+        <div class="card section-card settings-backup-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title">Sao lưu dữ liệu</h2>
+              <div class="section-subtitle">Tải trạng thái nghiệp vụ hiện tại để đối chiếu. Chỉ chia sẻ tệp ZIP gốc, vì bản sao có thể chứa nội dung vừa nhập.</div>
+            </div>
+            <div class="module-actions">
+              <button class="btn" id="downloadFullDataJsonBtn" type="button">Tải JSON</button>
+            </div>
+          </div>
+          <div class="import-result hidden" id="settingsBackupResult"></div>
+        </div>
+
+        <div class="tabs settings-tabs">
+          <button class="tab active" data-settings-tab="sources">Dữ liệu mẫu</button>
+          <button class="tab" data-settings-tab="permissions">Vai trò mẫu</button>
+        </div>
+
+        <div class="card section-card">
+          <div class="section-head product-toolbar">
+            <div>
+              <h2 class="section-title" id="settingsSectionTitle">Dữ liệu mẫu</h2>
+              <div class="section-subtitle" id="settingsSectionSubtitle">Các tệp đầu vào dùng khi chạy lần đầu.</div>
+            </div>
+            <div class="business-summary" id="settingsSummary"></div>
+          </div>
+          <div class="table-scroll settings-table-scroll">
+            <table>
+              <thead id="settingsTableHead"></thead>
+              <tbody id="settingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../api-config.js?v=demo1"></script>
+  <script src="receivables-prepared-layer.js?v=demo1" defer></script>
+  <script src="crm-territory-model.js?v=demo1" defer></script>
+  <script src="crm-territory-filters.js?v=demo1" defer></script>
+  <script src="crm-workspace-layer.js?v=demo1" defer></script>
+  <script src="../script.js?v=demo1" defer></script>
+  <script src="task-prepared-layer.js?v=demo1" defer></script>
+
+</body>
+</html>
